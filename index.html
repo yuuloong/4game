@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#182d2b"><title>一斧登仙 · V0.1.4 灵木落宝</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#24392c"><title>一斧登仙 · V0.1.5 青篆宝光</title><style>
 :root{--bg:#152927;--panel:#203a35;--panel2:#2b4840;--ink:#f6ebcf;--muted:#b1c7ac;--gold:#f5c878;--edge:#4b6652;--shadow:#0d211e;--green:#9dd594;--red:#ed8c82}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#10221f;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;letter-spacing:.03em;overscroll-behavior:none}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0}button:disabled{opacity:.48;cursor:default}button:focus-visible{outline:3px solid #fff0b0;outline-offset:2px}.app{max-width:510px;min-height:100dvh;margin:auto;background:var(--bg);padding:10px 12px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:9px;position:relative;box-shadow:0 0 60px #0007}.top{display:flex;align-items:center;justify-content:space-between;gap:8px}.brand{font-size:22px;font-weight:1000;letter-spacing:.16em;color:var(--gold);text-shadow:2px 3px #101e18;margin:0}.ver{font-size:10px;color:#a9bca6;letter-spacing:.04em}.smallbtn{background:var(--panel2);border:2px solid var(--edge);border-radius:8px;box-shadow:0 3px var(--shadow);padding:6px 10px;font-size:12px;font-weight:bold}.stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px}.stat{min-width:0;border:2px solid var(--edge);border-radius:10px;background:var(--panel);padding:7px 8px;box-shadow:0 3px var(--shadow)}.label{font-size:11px;color:var(--muted);display:block}.num{font-weight:850;font-variant-numeric:tabular-nums;font-size:18px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stat:first-child .num{color:var(--gold)}.cult{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}.track{height:8px;flex:1;border-radius:5px;background:#10251f;border:1px solid #50674d;overflow:hidden}.fill{height:100%;background:repeating-linear-gradient(90deg,#92c58b 0 7px,#acd69a 7px 9px);transition:width .18s}.scene{position:relative;border:3px solid #647b55;border-radius:13px;overflow:hidden;background:#b2c2a0;box-shadow:0 4px #0d211e;touch-action:manipulation;aspect-ratio: 1.72;isolation:isolate}canvas#scene{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer}.scenehead{position:absolute;top:7px;left:8px;right:8px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}.tree-label{background:#172e2bdc;border:2px solid #6d8862;border-radius:8px;padding:5px 8px;color:#fce7ab;font-size:12px;font-weight:800;box-shadow:0 2px #18302b}.tree-label small{display:block;font-size:10px;color:#d6e2b9;font-weight:500}.combo{background:#2b3528d9;border:2px solid #d6a65f;border-radius:8px;padding:5px 8px;color:#ffd88d;font-weight:900;font-size:12px;opacity:0;transition:opacity .2s}.combo.on{opacity:1}.scenefoot{position:absolute;bottom:6px;left:8px;right:8px;display:flex;align-items:center;gap:7px;pointer-events:none;color:#fff6d6;font-size:10px;text-shadow:1px 1px #18291d}.scenefoot .track{background:#17342dd9;border:1px solid #a0b276;height:7px}.scenefoot .fill{background:#f6c46d}.scene.flash{border-color:#ffdc85}.actionrow{display:flex;gap:8px;align-items:stretch}.chop{flex:1;background:#e8b56d;color:#302d20;border:2px solid #ffe0a3;border-radius:11px;box-shadow:0 5px #8e5e36,0 7px #10251f;min-height:48px;font-size:19px;font-weight:1000;letter-spacing:.13em;position:relative;transition:transform .07s}.chop:active,.smallbtn:active,.up:active,.equip:active,.subbtn:active{transform:translateY(3px);box-shadow:0 1px #10251f}.chop small{display:block;font-size:10px;letter-spacing:0;color:#654e35;font-weight:650;margin-top:1px}.up{width:34%;min-width:112px;background:#395b47;border:2px solid #83a36c;border-radius:10px;box-shadow:0 5px #172a21;font-weight:850;font-size:14px}.up small{display:block;font-size:11px;color:#c6dfae}.section{border:2px solid var(--edge);background:var(--panel);border-radius:12px;padding:8px;box-shadow:0 3px var(--shadow)}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:13px;font-weight:850;gap:4px}.hint{font-size:10px;color:var(--muted);font-weight:500}.drop{display:flex;align-items:center;gap:8px;border:2px solid #4b6652;border-radius:9px;background:#18302a;padding:6px;min-height:58px}.drop.new{animation:appear .18s ease-out}.iconbox{width:44px;height:44px;flex:0 0 auto;border:2px solid currentColor;border-radius:8px;background:#162824;display:grid;place-items:center;box-shadow:inset 0 0 0 2px #ffffff0c}.itemicon{width:34px;height:34px;image-rendering:pixelated}.dropinfo{min-width:0;flex:1}.iname{font-size:14px;font-weight:900;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.idesc{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.delta{font-size:11px;font-weight:800;color:var(--green)}.delta.bad{color:#d5a393}.itemactions{display:flex;flex-direction:column;gap:4px}.equip,.subbtn{font-weight:800;font-size:11px;padding:5px 9px;border-radius:6px;background:#55794e;color:#ffefc6;box-shadow:0 2px #172a21;border:1px solid #93ab70;white-space:nowrap}.subbtn{background:#354b3e;border-color:#5f785e;color:#c6d6b7}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:auto}.nav button{min-height:46px;border:2px solid var(--edge);background:#263f35;border-radius:9px;box-shadow:0 3px var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:#c8d7b7}.nav button.active{background:#53684a;border-color:#c0b575;color:#fff0bb}.nav svg{width:22px;height:22px;image-rendering:pixelated}.mini-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.mini-slot{min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;background:none}.mini-slot .iconbox{width:100%;height:auto;aspect-ratio:1;max-width:42px}.mini-slot .itemicon{width:75%;height:75%}.mini-slot span{font-size:9px;color:var(--muted);white-space:nowrap}.mini-slot.blank .iconbox{opacity:.4}.mini-summary{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:#c7d7bd}.footnote{text-align:center;color:#839e8a;font-size:10px}.toast{position:absolute;top:115px;left:50%;transform:translateX(-50%);background:#182b23ee;color:#ffe4a6;border:2px solid #c4a66a;border-radius:8px;padding:8px 12px;z-index:20;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .16s}.toast.show{opacity:1}.overlay{position:fixed;inset:0;background:#071b16bc;display:flex;align-items:flex-end;justify-content:center;z-index:30;padding:0 0 env(safe-area-inset-bottom)}.overlay[hidden]{display:none}.sheet{width:min(100%,510px);max-height:85dvh;overflow:auto;background:#203a35;border:3px solid #728969;border-bottom:0;border-radius:17px 17px 0 0;padding:14px;box-shadow:0 -8px 35px #0005}.sheethead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.sheethead h2{font-size:19px;margin:0;color:var(--gold)}.close{border-radius:8px;background:#365348;border:2px solid #6a886d;padding:5px 12px;font-size:16px}.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.slot{background:#192f29;border:2px solid #4b6652;border-radius:9px;padding:7px;display:flex;align-items:center;gap:7px;text-align:left;min-width:0}.slot .iconbox{width:37px;height:37px}.slot .itemicon{width:28px;height:28px}.slotname{font-size:10px;color:var(--muted)}.slot strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.baglist{display:flex;flex-direction:column;gap:6px;margin-top:10px}.line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #476053;font-size:13px}.line:last-child{border:0}.line select{background:#192e28;color:var(--ink);border:2px solid #6c866a;border-radius:7px;padding:6px;font:inherit}.switch{appearance:none;width:38px;height:21px;border:2px solid #708867;background:#142c25;border-radius:12px;position:relative;cursor:pointer;flex:none}.switch:checked{background:#74975d}.switch:after{content:'';position:absolute;width:13px;height:13px;background:#e8e7c4;border-radius:5px;left:2px;top:2px}.switch:checked:after{left:19px}.help{font-size:12px;color:#c0d4b7;line-height:1.7}.rare{color:#ffe0a3}.q0{color:#b9c2b6}.q1{color:#a0d989}.q2{color:#80c3f6}.q3{color:#d8a4fa}.q4{color:#ffc46d}.q5{color:#ff8887}.q6{color:#fff6af}.logline{font-size:11px;color:#c5d7bd;min-height:15px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.danger{background:#66443a;border:1px solid #b97968;color:#ffe4d9;padding:8px 12px;border-radius:8px}.tabbar{display:flex;gap:6px;margin-bottom:8px}.tabbar button{flex:1;padding:8px;border:2px solid #526d57;background:#263f35;border-radius:8px;font-size:12px}.tabbar button.active{border-color:#d4b56c;background:#52654a;color:#ffe7aa}.empty{color:#aabda8;padding:16px 4px;text-align:center;font-size:12px}.summary{font-size:12px;color:#d8e6cb;line-height:1.7;padding:7px 8px;background:#192f29;border-radius:8px;margin-bottom:8px}.lock{background:#33483b;border:1px solid #5d785c;border-radius:6px;padding:4px 6px;font-size:11px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}.progressrow{display:flex;align-items:center;gap:8px;font-size:11px}.progressrow .track{height:7px}.intro{font-size:12px;line-height:1.65}.fxmsg{position:absolute;inset:32% 0 auto;text-align:center;color:#fff1a6;text-shadow:2px 2px #372c22,-1px -1px #372c22;font-size:24px;font-weight:1000;letter-spacing:.13em;pointer-events:none;z-index:3;opacity:0}.fxmsg.active{animation:pop .85s ease-out}.settingsnote{font-size:10px;color:#91ac91;line-height:1.6}@keyframes pop{0%{opacity:0;transform:scale(.8)}18%{opacity:1;transform:scale(1.09)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-16px)}}@keyframes appear{0%{transform:translateY(3px);opacity:.7}100%{transform:none;opacity:1}}@media(min-width:600px){.app{margin:16px auto;min-height:calc(100dvh - 32px);border:2px solid #42604b;border-radius:17px;padding:14px}.overlay{align-items:center}.sheet{border-bottom:3px solid #728969;border-radius:17px}}@media(max-height:730px) and (max-width:599px){.app{gap:7px;padding-top:7px}.scene{aspect-ratio:1.9}.stat{padding:5px 7px}.nav button{min-height:42px}.chop{min-height:43px}.section{padding:6px}.brand{font-size:20px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* V0.1.1 · 青云灵境视觉重构 */
@@ -283,6 +283,125 @@ canvas#scene { opacity: 1; }
 .nav button.main-action .axe-disc { flex: none; }
 #latest .iname { line-height: 1.2; }
 #latest .idesc, #latest .delta { line-height: 1.18 !important; }
+/* Pull the same pine, ochre and linen colors from the hero into the UI. */
+:root {
+  --jacket: #203c35;
+  --jade: #314c3c;
+  --pine: #172e28;
+  --lacquer: #15291f;
+  --linen: #f6e4b9;
+  --copper: #a28658;
+  --gold: #f1ce83;
+  --ink: #f4e8c8;
+  --muted: #b8c4a7;
+  --green: #c1dc9b;
+}
+body { background: #172820 !important; }
+.app.redesigned.single-screen {
+  background: linear-gradient(180deg,#293d2f,#213729 38%,#172e25 75%,#152a22) !important;
+}
+.app.redesigned:before {
+  background-image: radial-gradient(#d5cfa0 0.7px,transparent .7px);
+  background-size: 8px 8px;
+  opacity: .12;
+}
+.topbar { padding-inline: 4px !important; }
+.brand { color: var(--linen) !important; text-shadow: 2px 2px #392a20 !important; }
+.ver { color: #c2c1a0 !important; }
+.avatar {
+  color: #f3d68b !important;
+  border-radius: 10px !important;
+  border-color: #bc9d5e !important;
+  background: linear-gradient(#526049,#344236) !important;
+  box-shadow: inset 0 0 0 2px #1e342a,0 2px #111e18 !important;
+}
+.smallbtn, .section-link, .close {
+  background: linear-gradient(#455943,#304739) !important;
+  color: var(--linen) !important;
+  border-color: #887a51 !important;
+  box-shadow: inset 0 1px #dec8992b,0 2px #12241b !important;
+}
+.resource {
+  border-color: #647255 !important;
+  background: linear-gradient(#374e3f,#293d32) !important;
+  border-radius: 9px !important;
+  box-shadow: inset 0 1px #e7dcb02d,0 2px #13251c !important;
+}
+.resource-value { color: var(--linen) !important; }
+.resource-label { color: #d2d2af !important; }
+.scene {
+  border: 2px solid #b3975e !important;
+  border-radius: 15px !important;
+  box-shadow: 0 2px #12261d,0 0 0 1px #322b1d !important;
+  background: #2f4938 !important;
+}
+.scene:after {
+  border: 1px solid #fce4ad55;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 2px #44351c5a;
+}
+.tree-label, #sceneWrap .fxmsg {
+  border-radius: 8px !important;
+  background: #263c30ec !important;
+  border-color: #b79c65 !important;
+  color: #f9e2a6 !important;
+}
+.tree-label small { color: #e0dfbe !important; }
+.scenefoot {
+  border-color: #877846 !important;
+  border-radius: 8px !important;
+  background: #213c30 !important;
+}
+.scenefoot .track { background: #15271d !important; }
+.scenefoot .fill { background: linear-gradient(90deg,#72965f,#e5c179) !important; }
+.loot-section,.gear-showcase,.nav {
+  border-radius: 11px !important;
+  border-color: #6b7657 !important;
+  background: linear-gradient(180deg,#334b38,#223c31) !important;
+  box-shadow: inset 0 1px #e1c0912f,0 2px #142b23 !important;
+}
+#latest.drop { background: #20392f !important; border-color: #6b7756; }
+#latest .iconbox,.slot .iconbox {
+  background: linear-gradient(145deg,#3b4c39,#1d3228) !important;
+  border-color: #b49b6370 !important;
+}
+.loot-head strong,.section-head,.section-head>span b { color: var(--linen) !important; }
+.hint,#latest .idesc,.mini-slot .slot-level { color: #c9cfb0 !important; }
+.mini-slot,.slot {
+  border-color: #788059;
+  border-radius: 8px !important;
+  background: linear-gradient(160deg,#41523a,#293f33) !important;
+  box-shadow: inset 0 1px #f5e2b025,0 2px #1a2b20 !important;
+}
+.mini-slot.blank { border-color: #7c8c626e !important; background: #253b2e !important; }
+.mini-slot .iconbox {
+  border: 1px solid #a38b5790 !important; border-radius: 6px !important;
+  background: #233a2b !important;
+}
+.mini-slot .itemicon { width: 27px !important; height: 27px !important; }
+.mini-slot .slot-name { color: var(--linen) !important; }
+#latest .itemicon { width: 32px !important; height: 32px !important; }
+.itemicon { image-rendering: pixelated; filter: drop-shadow(0 1px #151c16); }
+.nav button {
+  border-color: #75805c !important;
+  background: linear-gradient(#3c5540,#294438) !important;
+  color: var(--linen) !important;
+}
+.nav button.main-action { border-color: #f3d295 !important; }
+.nav button.main-action .axe-disc { border-radius: 7px !important; }
+.ui-pixel { width: 20px !important; height: 20px !important; flex: 0 0 auto; filter: drop-shadow(0 1px #243323); }
+.resource-icon .ui-pixel { width: 18px !important; height: 18px !important; }
+.sheet {
+  background: linear-gradient(#334936,#223b2f) !important;
+  border-color: #af915a !important;
+}
+.sheethead { background: #344a37 !important; }
+.summary,.sheet .drop,.line select { background: #23392d !important; }
+.equip,.sheet .tabbar button.active { background: #506643; border-color: #a39b64; }
+.subbtn,.lock,.sheet .tabbar button { background: #364b38; border-color: #73835c; }
+@media (max-width: 355px) {
+  .mini-slot .itemicon { width: 21px !important; height: 21px !important; }
+}
 </style></head><body>
 <main class="app redesigned single-screen">
   <header class="topbar">
@@ -290,16 +409,16 @@ canvas#scene { opacity: 1; }
       <div class="avatar" aria-hidden="true">玉</div>
       <div class="brandblock">
         <h1 class="brand">一斧登仙</h1>
-        <span class="ver">灵木落宝 · V0.1.4</span>
+        <span class="ver">青篆宝光 · V0.1.5</span>
       </div>
     </div>
-    <button class="smallbtn" id="settingsBtn" aria-label="游戏设置">⚙</button>
+    <button class="smallbtn" id="settingsBtn" aria-label="游戏设置"><svg class="ui-pixel" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#c8c498" d="M8 1h4v3h3V3h2v2h2v2h-2v3h2v3h-2v2h-2v2h-3v2H8v-3H5v-2H3v-2H1V8h3V5h2V3h2z"/><path fill="#405640" d="M7 7h6v6H7z"/><path fill="#efdb9f" d="M8 8h4v4H8z"/></svg></button>
   </header>
 
   <div class="resourcebar" aria-label="修仙资源">
-    <div class="resource"><span class="resource-icon">💠</span><div class="resource-copy"><span class="resource-label">灵石</span><b class="resource-value" id="stones">15</b></div></div>
-    <div class="resource"><span class="resource-icon">🪓</span><div class="resource-copy"><span class="resource-label">挥斧次数</span><b class="resource-value" id="chops">0</b></div></div>
-    <div class="resource"><span class="resource-icon">⚔</span><div class="resource-copy"><span class="resource-label">综合战力</span><b class="resource-value" id="power">10</b></div></div>
+    <div class="resource"><span class="resource-icon"><svg class="ui-pixel" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#263f3a" d="M8 1h4v2h2v2h2v3h2v4h-2v3h-2v2h-2v2H8v-2H6v-2H4v-3H2V8h2V5h2V3h2z"/><path fill="#78a984" d="M9 3h2v2h3v3h2v4h-2v3h-3v2H9v-2H6v-3H4V8h2V5h3z"/><path fill="#d0df9c" d="M8 5h3v3h3v3h-3v4H8v-4H6V8h2z"/></svg></span><div class="resource-copy"><span class="resource-label">灵石</span><b class="resource-value" id="stones">15</b></div></div>
+    <div class="resource"><span class="resource-icon"><svg class="ui-pixel" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#382b22" d="M11 1h6v2h2v8h-2v2h-4v2h-2v2H9v3H5v-2H3v-4h3v-2h2V9H6V6h2V3h3z"/><path fill="#ad7447" d="M7 12h2v-2h2v3H9v3H7v2H5v-3h2z"/><path fill="#c1c4aa" d="M11 3h5v2h2v5h-2v1h-5V9H8V6h2V4h1z"/><path fill="#eee6bb" d="M15 4h2v2h1v4h-2v1h-2V9h2V6h-1z"/></svg></span><div class="resource-copy"><span class="resource-label">挥斧次数</span><b class="resource-value" id="chops">0</b></div></div>
+    <div class="resource"><span class="resource-icon"><svg class="ui-pixel" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#3b3024" d="M15 1h4v5h-2v3h-3v3h-3v2h-1v3H7v3H3v-2H1v-4h3v-3h3v1h2V9h3V6h3z"/><path fill="#d8dcbb" d="M16 3h2v3h-2v2h-3v3h-3v2H8v-2h3V8h3V6h2z"/><path fill="#c4995f" d="M4 13h3v2h3v2H6v-1H4z M3 16h3v2H3z"/></svg></span><div class="resource-copy"><span class="resource-label">综合战力</span><b class="resource-value" id="power">10</b></div></div>
   </div>
 
   <section class="scene" id="sceneWrap" aria-label="点击灵树，挥斧获取随机装备">
@@ -316,7 +435,7 @@ canvas#scene { opacity: 1; }
   <section class="loot-section">
     <div class="loot-head"><strong>最近掉落</strong><div class="toast" id="toast" role="status" aria-live="polite"></div><span class="hint" id="bagCount">储物袋 0/60</span></div>
     <div class="drop" id="latest">
-      <div class="iconbox q0"><span class="placeholder-item">✦</span></div>
+      <div class="iconbox q0"><span class="placeholder-item"><svg class="ui-pixel" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f0d389" d="M9 2h2v5h2v2h5v2h-5v2h-2v5H9v-5H7v-2H2V9h5V7h2z"/></svg></span></div>
       <div class="dropinfo"><div class="iname">灵树静候有缘人</div><div class="idesc">挥动灵斧，随机获得装备</div></div>
     </div>
     <div class="logline" id="log">点击灵树，开始你的第一斧。</div>
@@ -335,9 +454,9 @@ canvas#scene { opacity: 1; }
   </section>
 
   <nav class="nav" id="nav" aria-label="主导航">
-    <button data-tab="gear"><span class="nav-icon">⚔</span><span>装备</span></button>
-    <button class="main-action" id="chop" aria-label="伐灵树"><span class="axe-disc">🪓</span><span>伐灵树</span></button>
-    <button data-tab="bag"><span class="nav-icon">🎒</span><span>储物袋</span></button>
+    <button data-tab="gear"><span class="nav-icon"><svg class="ui-pixel" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#3b3024" d="M15 1h4v5h-2v3h-3v3h-3v2h-1v3H7v3H3v-2H1v-4h3v-3h3v1h2V9h3V6h3z"/><path fill="#d8dcbb" d="M16 3h2v3h-2v2h-3v3h-3v2H8v-2h3V8h3V6h2z"/><path fill="#c4995f" d="M4 13h3v2h3v2H6v-1H4z M3 16h3v2H3z"/></svg></span><span>装备</span></button>
+    <button class="main-action" id="chop" aria-label="伐灵树"><span class="axe-disc"><svg class="ui-pixel" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#382b22" d="M11 1h6v2h2v8h-2v2h-4v2h-2v2H9v3H5v-2H3v-4h3v-2h2V9H6V6h2V3h3z"/><path fill="#ad7447" d="M7 12h2v-2h2v3H9v3H7v2H5v-3h2z"/><path fill="#c1c4aa" d="M11 3h5v2h2v5h-2v1h-5V9H8V6h2V4h1z"/><path fill="#eee6bb" d="M15 4h2v2h1v4h-2v1h-2V9h2V6h-1z"/></svg></span><span>伐灵树</span></button>
+    <button data-tab="bag"><span class="nav-icon"><svg class="ui-pixel" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2e281f" d="M7 2h6v2h3v3h2v11h-2v2H4v-2H2V7h2V4h3z"/><path fill="#b88855" d="M6 5h8v2h2v9h-2v2H6v-2H4V7h2z"/><path fill="#ecbf7d" d="M7 5h6v2h1v4H6V7h1z M7 13h6v4H7z"/><path fill="#77543c" d="M9 10h2v4H9z"/></svg></span><span>储物袋</span></button>
   </nav>
 
 
@@ -363,7 +482,69 @@ function equipItem(id){let idx=state.bag.findIndex(i=>i.id===id);if(idx<0)return
 function sellItem(id){let idx=state.bag.findIndex(i=>i.id===id);if(idx<0)return;let i=state.bag[idx];if(i.locked){toast('装备已锁定');return}state.bag.splice(idx,1);let v=sellValue(i);recycle(i);log(`分解 ${i.name}，灵石 +${v}`);render();save();refreshSheet()}
 function lockItem(id){let i=state.bag.find(i=>i.id===id)||state.gear.find(i=>i&&i.id===id);if(!i)return;i.locked=!i.locked;save();refreshSheet();render()}
 function batch(){let old=state.bag.length;state.bag=state.bag.filter(i=>{if(!i.locked&&delta(i)<=0&&i.q<=Math.max(0,state.settings.autoBreak)){recycle(i);return false}return true});toast(`分解 ${old-state.bag.length} 件低战力装备`);render();save();refreshSheet()}
-function icon(i){let s=i?.s??0,c=COL[i?.q??0],a='#ece8c7',b='#876044',p='';switch(s){case 0:p=`<path fill="${c}" d="M12 1h3v4L6 13l-3-3z"/><path fill="${a}" d="M13 2h1v2l-7 7-1-1z"/><path fill="${b}" d="M2 8l6 6-2 2-6-6zM2 12l2 2-2 2H0v-2z"/>`;break;case 1:p=`<path fill="${c}" d="M3 4h2V2h2v4h2V2h2v2h2v7H3z"/><path fill="${a}" d="M3 11h10v3H3zM7 7h2v2H7z"/>`;break;case 2:p=`<path fill="${c}" d="M5 2h6v2h2v2h2v5h-3v4H4v-4H1V6h2V4h2z"/><path fill="${a}" d="M6 2h4v2H6zM7 4h2v10H7zM4 9h8v1H4z"/>`;break;case 3:p=`<path fill="${b}" d="M7 1h2v4H7z"/><path fill="${c}" d="M5 4h6v2h2v6h-2v2H5v-2H3V6h2z"/><path fill="${a}" d="M6 6h4v1H6zM5 7h1v4H5z"/>`;break;case 4:p=`<path fill="${a}" d="M5 5h6v2h2v6h-2v2H5v-2H3V7h2z"/><path fill="#162824" d="M6 8h4v4H6z"/><path fill="${c}" d="M5 1h6v2h2v3h-2v2H5V6H3V3h2z"/><path fill="#ffffff" d="M6 2h3v1H6z"/>`;break;case 5:p=`<path fill="${c}" d="M4 1h7v8h3v4H2V9h2z"/><path fill="${a}" d="M4 3h7v2H4zM2 13h12v2H2z"/>`;break;case 6:p=`<path fill="${c}" d="M6 1h4v2h2v4h2v7H2V7h2V3h2z"/><path fill="${a}" d="M5 6h6v2H5zM7 8h2v4H7z"/>`;break;default:p=`<path fill="${b}" d="M2 1h12v14H2z"/><path fill="${c}" d="M4 2h8v12H4z"/><path fill="${a}" d="M5 4h6v1H5zM5 7h6v1H5zM5 10h4v1H5z"/>`}return `<svg class="itemicon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${p}</svg>`}function desc(i){return `Lv.${i.lv} · ${i.a?'攻+'+i.a+' ':''}${i.h?'血+'+i.h+' ':''}${i.d?'防+'+i.d:''}`}function affText(i){return i.aff.map(f=>STATS[f.k]+'+'+f.v+'%').join(' · ')}function inBag(i){return state.bag.some(x=>x.id===i.id)}function dropHTML(i,full=false){let d=delta(i),bag=inBag(i),worn=state.gear[i.s]?.id===i.id;return `<div class="iconbox q${i.q}">${icon(i)}</div><div class="dropinfo"><div class="iname q${i.q}">${Q[i.q]} · ${i.name}${i.locked?' 🔒':''}</div><div class="idesc">${desc(i)}</div>${full&&i.aff.length?`<div class="idesc">${affText(i)}</div>`:''}<div class="delta ${d<0?'bad':''}">${worn?'已装备':bag?'战力 '+(d>=0?'+':'')+d:'已分解'}</div></div>${bag?`<div class="itemactions"><button class="equip" data-equip="${i.id}">装备</button><button class="subbtn" data-sell="${i.id}" ${i.locked?'disabled':''}>分解 +${sellValue(i)}</button>${full?`<button class="lock" data-lock="${i.id}">${i.locked?'解锁':'锁定'}</button>`:''}</div>`:''}`}
+/* One 32px pixel grid for the field sprites and all equipment menus. */
+const GEAR_PALETTES = [
+  ['#4b493b','#686451','#a2a48a','#d0cdb0'],
+  ['#25433c','#3e6756','#78a380','#c3dca4'],
+  ['#263e50','#3f647a','#83b2c5','#d0ecdb'],
+  ['#49384e','#735571','#b289a4','#ead0d2'],
+  ['#633e2b','#9f6a39','#e0ad61','#fff1b2'],
+  ['#5e332e','#9d5140','#db8766','#ffe0a2'],
+  ['#60563b','#aa9056','#eadd94','#fff9d6']
+];
+const GEAR_SHAPES = [
+  // Silhouette, shadow, material, lit face, and small crafted details.
+  ['M25 3h5v7h-2v3h-3v3h-3v3h-3v3h-3v3h-4v3H9v3H3v-2H1v-5h3v-3h4v-3H6v-4h4v2h3v2h2v-3h3v-3h3V9h2V6h2z',
+   'M3 25h3v-3h4v2h2v3H9v3H4v-2H3z M8 15h2v2h4v2h4v3h-5v-2H9v-2H8z',
+   'M26 5h2v5h-2v3h-3v3h-3v3h-3v2h-3v-3h2v-3h3v-3h3V9h2V6h2z',
+   'M26 5h2v3h-2v3h-3v3h-3v3h-3v2h-2v-2h3v-3h3v-3h3V8h2z','M5 26h3v-3h2v2H8v3H5z M12 19h3v2h-3z'],
+  ['M4 10h3v3h3V9h3V5h6v4h3v4h3v-3h3v7h2v7h-3v3H5v-3H2v-7h2z',
+   'M4 18h24v5h-3v3H7v-3H4z',
+   'M6 14h4v2h3v-3h2V8h2v5h2v3h3v-2h4v6h2v3H4v-3h2z',
+   'M7 18h5v2H7z M20 18h5v2h-5z M6 22h20v1H6z','M15 15h2v2h2v2h-2v2h-2v-2h-2v-2h2z'],
+  ['M12 4h8v3h4v2h3v4h2v5h2v5h-5v-2h-4v8H10v-8H6v2H1v-5h2v-5h2V9h3V7h4z',
+   'M5 13h3v6h4v8h8v-8h4v-6h3v6h2v2h-4v-2h-4v9H11v-9H7v2H3v-2h2z',
+   'M9 8h4v-3h6v3h4v2h2v6h2v3h-3v-2h-4v10h-8V17H8v2H5v-3h2v-6h2z',
+   'M12 6h2v3h2v2h2V8h2v3h-2v2h-2v2h-2v-4h-2z M12 19h8v2h-8z','M15 21h2v5h-2z M6 14h2v3H6z M24 14h2v3h-2z'],
+  ['M12 2h8v2h3v5h-3v2h4v3h3v9h-3v4h-4v4h-8v-4H8v-4H5v-9h3v-3h4V9H9V4h3z',
+   'M10 13h12v2h3v7h-3v3h-4v4h-4v-4h-4v-3H7v-7h3z',
+   'M11 13h10v3h3v6h-3v3H11v-3H8v-6h3z',
+   'M12 14h8v2h-8z M9 17h3v5H9z M12 22h5v2h-5z','M12 5h8v3h-2V6h-4v2h-2z M15 17h3v4h-3z M15 27h2v2h-2z'],
+  ['M12 4h8v2h4v4h3v4h2v8h-2v4h-4v3H9v-3H5v-4H3v-8h2v-4h3V6h4z',
+   'M8 13h16v3h3v6h-3v4h-4v2h-8v-2H8v-4H5v-6h3z M11 16v3h-2v3h3v2h8v-2h3v-3h-2v-3z',
+   'M12 6h8v2h3v4h-2v3H11v-3H9V8h3z M6 17h2v5h3v3h9v2h-9v-2H8v-3H6z',
+   'M13 7h6v2h3v2h-5v2h-4v-2h-2V9h2z','M13 8h2v2h-2z M20 24h3v-2h2v3h-2v2h-3z'],
+  ['M6 4h9v3h2v4h4V7h8v5h-2v10h2v6H17v-2H4v-3H1v-6h3v-3h2z',
+   'M3 19h3v2h9v-3h7v-6h4v10h2v4H19v-2H6v-1H3z',
+   'M7 6h7v3h2v7h4v-3h3V9h5v3h-2v9h-3v2h-5v-2H6v-2H3v-2h4z',
+   'M8 7h6v2H8z M8 11h6v2H8z M5 16h5v2H5z M22 12h4v2h-4z','M4 21h10v2H4z M21 23h6v2h-6z'],
+  ['M12 3h8v2h3v7h-3v3h5v4h4v9h-3v2H6v-2H3v-9h4v-4h5v-3H9V5h3z',
+   'M7 20h18v2h3v5h-3v2H7v-2H4v-5h3z',
+   'M13 5h6v2h2v4h-3v5h6v3H8v-3h6v-5h-3V7h2z M7 21h18v4H7z',
+   'M13 7h4v2h-4z M8 21h16v2H8z M8 26h16v1H8z','M14 13h4v4h-4z M5 25h2v2H5z M25 25h2v2h-2z'],
+  ['M6 3h20v3h3v22h-3v2H5v-3H3V7h3z',
+   'M5 7h4v19h18v2H6v-3H5z',
+   'M9 5h16v3h2v17H8V7h1z',
+   'M11 7h13v2h-1v13H11z','M14 10h6v2h-6z M14 14h6v2h-6z M14 18h4v2h-4z M5 11h4v2H5z M5 17h4v2H5z']
+];
+
+function icon(item) {
+  const slot = item?.s ?? 0;
+  const quality = item?.q ?? 0;
+  const [shadow, mid, material, light] = GEAR_PALETTES[quality];
+  const [silhouette, shade, body, face, trim] = GEAR_SHAPES[slot];
+  const ornament = quality >= 3 ? '#ffe0a1' : light;
+  return `<svg class="itemicon" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true">
+    <path fill="#231e19" d="${silhouette}"/>
+    <path fill="${shadow}" fill-rule="evenodd" d="${shade}"/>
+    <path fill="${mid}" d="${body}"/>
+    <path fill="${material}" d="${face}"/>
+    <path fill="${ornament}" d="${trim}"/>
+    ${quality >= 4 ? '<path fill="#fff2c0" d="M26 2h1v4h-1z M24 3h5v1h-5z"/>' : ''}
+  </svg>`;
+}
+
+function desc(i){return `Lv.${i.lv} · ${i.a?'攻+'+i.a+' ':''}${i.h?'血+'+i.h+' ':''}${i.d?'防+'+i.d:''}`}function affText(i){return i.aff.map(f=>STATS[f.k]+'+'+f.v+'%').join(' · ')}function inBag(i){return state.bag.some(x=>x.id===i.id)}function dropHTML(i,full=false){let d=delta(i),bag=inBag(i),worn=state.gear[i.s]?.id===i.id;return `<div class="iconbox q${i.q}">${icon(i)}</div><div class="dropinfo"><div class="iname q${i.q}">${Q[i.q]} · ${i.name}${i.locked?' 🔒':''}</div><div class="idesc">${desc(i)}</div>${full&&i.aff.length?`<div class="idesc">${affText(i)}</div>`:''}<div class="delta ${d<0?'bad':''}">${worn?'已装备':bag?'战力 '+(d>=0?'+':'')+d:'已分解'}</div></div>${bag?`<div class="itemactions"><button class="equip" data-equip="${i.id}">装备</button><button class="subbtn" data-sell="${i.id}" ${i.locked?'disabled':''}>分解 +${sellValue(i)}</button>${full?`<button class="lock" data-lock="${i.id}">${i.locked?'解锁':'锁定'}</button>`:''}</div>`:''}`}
 function render(){$('power').textContent=fmt(power());$('stones').textContent=fmt(state.stones);$('chops').textContent=fmt(state.chops);$('realm').textContent=REALMS[state.realm]+' · 修为';$('cultText').textContent=state.realm===4?'本版已满':fmt(state.cult)+' / '+needed();$('cultFill').style.width=(state.realm===4?100:clamp(state.cult/needed()*100,0,100))+'%';let tier=state.tree>=10?2:state.tree>=5?1:0;$('treeLabel').innerHTML=['青芽灵木','金叶古树','紫霞神木'][tier]+` Lv.${state.tree}<small>${['山间灵境','金霞洞天','紫霄仙境'][tier]}</small>`;$('treeRank').textContent='灵树 '+['一','二','三'][tier]+'阶 · Lv.'+state.tree;let stats=total();$('attackStat').textContent=fmt(stats.attack);$('hpStat').textContent=fmt(stats.hp);$('defStat').textContent=fmt(stats.def);$('cost').textContent=fmt(cost())+' 灵石';$('upgrade').disabled=state.stones<cost();$('bagCount').textContent=`背包 ${state.bag.length}/${MAXBAG}`;let t=total();$('gearCount').textContent=state.gear.filter(Boolean).length+'/8';$('miniSlots').innerHTML=state.gear.map((i,s)=>`<button class="mini-slot ${i?'':'blank'}" style="border-color:${i?COL[i.q]:'#52796f'}" aria-label="查看${SLOTS[s]}"><div class="iconbox q${i?.q??0}">${icon(i||{s,q:0})}</div><div class="slot-copy"><span class="slot-name">${SLOTS[s]}</span><small class="slot-level">${i?'Lv.'+i.lv:'未装备'}</small></div></button>`).join('');$('miniStats').innerHTML=`<span>攻击 ${fmt(t.attack)}</span><span>生命 ${fmt(t.hp)}</span><span>防御 ${fmt(t.def)}</span>`;renderLatest()}
 function renderLatest(){if(!lastItem)return;const card=$('latest');const next=dropHTML(lastItem);if(card.innerHTML!==next && card.dataset.markup!==next){card.innerHTML=next;card.dataset.markup=next}card.style.borderColor=COL[lastItem.q]}
 function showSheet(tab){modal=tab;$('overlay').hidden=false;refreshSheet()}function closeSheet(){modal='';$('overlay').hidden=true;document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'))}function refreshSheet(){if(!modal)return;let t=total(),html='';$('sheetTitle').textContent={gear:'装备与属性',bag:'储物袋',record:'修仙见闻',settings:'游戏设置'}[modal];if(modal==='gear'){html=`<div class="summary">综合战力 <b>${fmt(power())}</b> · 攻击 ${fmt(t.attack)} · 生命 ${fmt(t.hp)} · 防御 ${fmt(t.def)}<br>暴击 +${t.crit}% · 灵石 +${t.stone}% · 修为 +${t.cult}%</div><div class="slots">${state.gear.map((i,s)=>`<button class="slot" ${i?`data-detail="${i.id}"`:''}><div class="iconbox q${i?.q??0}">${icon(i||{s,q:0})}</div><div style="min-width:0"><div class="slotname">${SLOTS[s]}</div><strong class="q${i?.q??0}">${i?i.name:'未装备'}</strong><div class="slotname">${i?'战力 '+itemScore(i):'砍树获取'}</div></div></button>`).join('')}</div><div id="detail" class="help" style="margin-top:10px">点击装备查看属性、锁定。功法与法宝当前仅提供基础属性，主动技能将在后续版本开放。</div>`}else if(modal==='bag'){let items=[...state.bag].sort((a,b)=>b.q-a.q||delta(b)-delta(a));html=`<div class="line"><span>容量 ${items.length}/${MAXBAG} · 按品质排序</span><button class="smallbtn" id="batch">分解低阶劣装</button></div><p class="settingsnote">仅分解未锁定且不提升战力的装备，品质上限随自动分解设置（关闭时仅凡品）。满包时优先替换未锁定的低品质装备，否则分解新掉落；已锁定装备保留。</p><div class="baglist">${items.length?items.map(i=>`<div class="drop" style="border-color:${COL[i.q]}">${dropHTML(i,true)}</div>`).join(''):'<div class="empty">储物袋空空如也，去砍树吧。</div>'}</div>`}else if(modal==='record'){let p=prob();html=`<div class="summary">累计挥砍 ${fmt(state.chops)} 次 · 分解 ${fmt(state.broken)} 件 · 灵树升级 ${state.upgrades} 次<br>最高掉落：<span class="q${state.bestQ}">${state.chops?Q[state.bestQ]:'暂无'}</span></div><h3 style="font-size:14px">当前灵树掉落图鉴</h3>${Q.map((q,i)=>`<div class="line"><span class="q${i}">${q}</span><span>${p[i].toFixed(2)}%</span><span>已得 ${state.qCounts[i]} 件</span></div>`).join('')}<p class="help">地品及以上保底：${state.rarePity}/50 次未出。连续 50 件未出地品及以上时，第50件至少地品；显示为基础概率，不含保底。灵树 Lv.5、Lv.10 外观进化。</p><p class="help">本版修为最高炼气圆满。妖兽战斗、正式渡劫、自动伐树及秘境尚未开放。</p>`}else{html=`<div class="line"><span>自动装备战力更高的装备</span><input aria-label="自动装备" class="switch" data-setting="autoEquip" type="checkbox" ${state.settings.autoEquip?'checked':''}></div><div class="line"><span>自动分解低战力装备</span><select data-setting="autoBreak" aria-label="自动分解">${[-1,0,1,2,3].map(i=>`<option value="${i}" ${state.settings.autoBreak===i?'selected':''}>${i<0?'关闭':Q[i]+'及以下'}</option>`).join('')}</select></div><div class="line"><span>像素音效</span><input aria-label="音效" class="switch" data-setting="sound" type="checkbox" ${state.settings.sound?'checked':''}></div><div class="line"><span>减少动态粒子</span><input aria-label="减少动态粒子" class="switch" data-setting="reduced" type="checkbox" ${state.settings.reduced?'checked':''}></div><p class="help">自动分解只处理未锁定且不提升战力的装备。数据保存在当前浏览器，清除浏览器数据会丢失存档。${storageError?'当前浏览器无法写入本地存档。':''}</p><div class="line"><button class="smallbtn" id="export">导出存档</button><button class="smallbtn" id="import">导入存档</button><input type="file" id="importFile" accept="application/json,.json" hidden></div><div class="line"><span>重置所有进度</span><button class="danger" id="reset">重开一世</button></div>`}$('sheetBody').innerHTML=html}
@@ -502,9 +683,9 @@ function drawHero(now) {
 function gearImage(item) {
   const key = item.s * COL.length + item.q;
   if (!itemArt.has(key)) {
-    const img = new Image(16, 16);
+    const img = new Image(32, 32);
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-      icon(item).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" ')
+      icon(item).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" ')
     );
     itemArt.set(key, img);
   }
@@ -546,24 +727,36 @@ function drawLoot(now) {
     const bounce = fall < 1 || reduced ? 0 : Math.sin((t - .82) / .18 * Math.PI) * 21;
     const x = reduced ? drop.groundX : drop.x + (drop.groundX - drop.x) * fall + Math.sin(fall * Math.PI * 2) * 13;
     const y = reduced ? drop.groundY : drop.y + (drop.groundY - drop.y) * fall ** 1.45 - bounce;
-    const color = COL[drop.item.q];
+    const rare = drop.item.q >= 3;
+    const light = drop.item.q === 0 ? '#ffebaf' : COL[drop.item.q];
+    const fade = t < .9 ? 1 : (1 - t) / .1;
     ctx.save();
     ctx.translate(x, y);
-    if (!reduced) ctx.rotate(Math.sin(fall * Math.PI * 2) * .22);
-    if (drop.item.q >= 3 && t > .80) {
-      ctx.globalAlpha = (1 - t) * 3.8;
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.ellipse(0, 22, 28 + (t - .8) * 125, 11, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
+    ctx.globalAlpha = fade;
+    if (!reduced) {
+      const haloRadius = rare ? 42 : 32;
+      const halo = ctx.createRadialGradient(0, 0, 6, 0, 0, haloRadius);
+      halo.addColorStop(0, light + (rare ? 'b8' : '87'));
+      halo.addColorStop(.52, light + '49');
+      halo.addColorStop(1, light + '00');
+      ctx.fillStyle = halo;
+      ctx.fillRect(-haloRadius, -haloRadius, haloRadius * 2, haloRadius * 2);
+      if (rare && fall < 1) {
+        rect(light + 'aa', 8, -32 - fall * 18, 3, 11);
+        rect(light + '91', 19, -25 - fall * 12, 3, 6);
+        rect('#fff0bf', -18, -26, 3, 3);
+      }
     }
-    rect('#122d2cd9', -23, -22, 46, 44);
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(-22, -21, 44, 42);
-    if (drop.image.complete && drop.image.naturalWidth) ctx.drawImage(drop.image, -17, -17, 34, 34);
+    if (!reduced) ctx.rotate(Math.sin(fall * Math.PI * 2) * .16);
+    if (drop.image.complete && drop.image.naturalWidth) {
+      const size = rare ? 65 : 60;
+      ctx.drawImage(drop.image, -size / 2, -size / 2, size, size);
+    }
+    if (!reduced && t >= .78) {
+      const spark = Math.max(0, t - .78) * 95;
+      rect(light, -17 - spark, 23, 4, 3);
+      rect(light, 13 + spark, 21, 4, 3);
+    }
     ctx.restore();
   }
 }
