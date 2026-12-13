@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#24392c"><title>一斧登仙 · V0.2.4 百兵入画</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#24392c"><title>一斧登仙 · V0.3.0 稻香凡尘</title><style>
 :root{--gold:#ffda87;--ink:#ffe9bc;--muted:#bcd2c4;--green:#bceda8;--shadow:#0e302a;--edge:#52776a;--panel:#234b42;--panel2:#345d4c;--bg:#12382f;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:#0d2929;color:var(--ink);font:14px/1.3 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;overscroll-behavior:none}
@@ -436,6 +436,142 @@ header{padding-inline:7px;gap:6px}#portrait{width:43px}.names b{font-size:16px}
 .bagdetailhead24 button{min-width:34px;min-height:28px;background:#385b48;border:1px solid #a7b589;border-radius:5px}
 .bagemptyhint24{position:absolute;top:46%;left:0;right:0;text-align:center;pointer-events:none;color:#e2d7a9;font-size:12px;text-shadow:1px 2px #13271e}
 @media(max-height:590px){#overlay.bagopen24 .sheethead{min-height:30px;padding:2px}.bag23{gap:2px}.bagtools23 .bagtool23,.bagtools23 select,.bagfilters23 button{min-height:26px}.bagfooter24 .bagtool23{min-height:28px}.bagfooter24 .baghint23{font-size:9px}}
+
+
+/* V0.3.0 稻香凡尘 — scoped to the actual mortal realm, never the preview realm */
+:root[data-realm-theme="mortal"]{
+ --gold:#8e572a;--ink:#61422b;--muted:#846c52;--green:#477739;--shadow:#9b724d;--edge:#b28e60;--panel:#fff1d4;--panel2:#ead2a8;--bg:#f1e1c1;
+ --paper30:#fff2d8;--paper-dark30:#e5cba2;--wood30:#936039;--woodlight30:#c79a61;--wooddark30:#684328;--text30:#60422c;--hint30:#826447;
+ --grain30:repeating-linear-gradient(0deg,#b98a4b06 0 1px,transparent 1px 5px),linear-gradient(115deg,#fff7e2,#f7e5c5 55%,#ffefcf);
+ --pixel30:polygon(6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px),0 6px,3px 6px,3px 3px,6px 3px);
+ color-scheme:light
+}
+[data-realm-theme="mortal"] body{background:#e2d2b4;color:var(--text30)}
+[data-realm-theme="mortal"] .garden{background:var(--grain30);box-shadow:0 0 38px #62452e55}
+[data-realm-theme="mortal"] .vista{background:#9ccef2}
+[data-realm-theme="mortal"] #scene{filter:brightness(1.055) saturate(1.045)}
+[data-realm-theme="mortal"] .mist{background:linear-gradient(180deg,#365b7838 0,transparent 24%,transparent 86%,#f2dcaa38 100%)}
+[data-realm-theme="mortal"] header{gap:7px}
+[data-realm-theme="mortal"] #portrait{border-color:#ffe9b9;background:radial-gradient(#fff0c7,#c09b6e);box-shadow:0 0 0 2px #755033,0 2px 0 3px #51381f55}
+[data-realm-theme="mortal"] .names{color:#fff8e2;text-shadow:1px 2px #604127,-1px -1px #604127,1px -1px #604127,-1px 1px #604127}
+[data-realm-theme="mortal"] .names b{font-family:system-ui,"PingFang SC",sans-serif;letter-spacing:1px;font-weight:900}
+[data-realm-theme="mortal"] .names span{color:#633e24;background:linear-gradient(90deg,#fff4cfef,#e6c597d9 85%,#e6c59700);text-shadow:none;padding:3px 7px}
+[data-realm-theme="mortal"] #pathBtn{background:linear-gradient(#fff0cc,#ddc395);border:2px solid #91683d;clip-path:var(--pixel30);border-radius:0;color:#69462d;text-shadow:none}
+[data-realm-theme="mortal"] .purse button{background:linear-gradient(#466982e8,#2c4b68eb);border:1px solid #e8dfbc;border-radius:0;clip-path:var(--pixel30);color:#fff3dc;box-shadow:inset 0 2px #99bbd055}
+[data-realm-theme="mortal"] .purse b{color:#fff6df;text-shadow:1px 1px #20384a}
+[data-realm-theme="mortal"] #dew{color:#e7fbff}
+[data-realm-theme="mortal"] #settingsBtn{background:#fff0ceeb;border:2px solid #9c784e;border-radius:0;clip-path:var(--pixel30);padding:5px}
+[data-realm-theme="mortal"] .side button{color:#fff8e1;text-shadow:1px 1px #493824,-1px 1px #493824,1px -1px #493824,-1px -1px #493824,0 2px #493824;font-weight:800}
+[data-realm-theme="mortal"] .side svg,[data-realm-theme="mortal"] .ui-pixel{filter:drop-shadow(1px 2px 0 #51382155)}
+[data-realm-theme="mortal"] #restart21{background:#fff0d5e8;color:#6d4c30;border:2px solid #9d754d;border-radius:0;clip-path:var(--pixel30);box-shadow:none}
+[data-realm-theme="mortal"] #treeLabel{padding:3px 9px;background:linear-gradient(#ab7a46,#79502e);border:2px solid #f4d49a;color:#fff3d6;clip-path:var(--pixel30);text-shadow:1px 1px #50301d}
+[data-realm-theme="mortal"] .charge{background:#fff1d6ed;color:#795630;clip-path:var(--pixel30);padding:3px 6px;text-shadow:none}
+[data-realm-theme="mortal"] .track{background:#bfa17b;border:1px solid #946c42;border-radius:3px;box-shadow:inset 0 2px #8b633c44}
+[data-realm-theme="mortal"] .track div{background:linear-gradient(#b9d984 0 30%,#88b35c 30% 80%,#659744 80%)}
+[data-realm-theme="mortal"] #energyFill{background:linear-gradient(#c8e9c0,#6ca46c)}
+[data-realm-theme="mortal"] .growth{position:relative;background:var(--grain30);border:2px solid #b88953;border-top-width:3px;box-shadow:inset 0 0 0 2px #f8deb0;padding-inline:10px}
+[data-realm-theme="mortal"] .rank,[data-realm-theme="mortal"] .stats,[data-realm-theme="mortal"] .stats b{color:#68462b}
+[data-realm-theme="mortal"] .stats span{display:flex;align-items:center;gap:2px;white-space:nowrap}
+[data-realm-theme="mortal"] #trialBtn{color:#815423}
+[data-realm-theme="mortal"] #trialBtn span{background:linear-gradient(#fff2bf,#e1ad5a);border:1px solid #b08241;border-radius:3px}
+[data-realm-theme="mortal"] #trialBtn.ready span{background:linear-gradient(#ffde8b,#d89642);color:#62370c;box-shadow:0 0 6px #d9a43f}
+[data-realm-theme="mortal"] .loot{padding-inline:5px}
+[data-realm-theme="mortal"] .drop,[data-realm-theme="mortal"] #latest{background:linear-gradient(100deg,#fff5dd,#f4e3c3);border-color:#bb9363;border-radius:5px;box-shadow:inset 0 0 0 2px #fff8e6,0 2px #c79f7344}
+[data-realm-theme="mortal"] .idesc,[data-realm-theme="mortal"] .delta{color:#795b3a}
+[data-realm-theme="mortal"] .delta{color:#367039}
+[data-realm-theme="mortal"] .delta.bad{color:#b33d2b}
+[data-realm-theme="mortal"] #toast,[data-realm-theme="mortal"] .footnote:not(:empty){background:#fff0d5;color:#71492b;border:1px solid #bd955f}
+[data-realm-theme="mortal"] #miniGear{margin-inline:5px;background:var(--grain30);border:2px solid #b48a59;box-shadow:inset 0 0 0 2px #f9e4bb;position:relative;padding-inline:10px}
+[data-realm-theme="mortal"] #miniGear::before,[data-realm-theme="mortal"] #miniGear::after{content:"";position:absolute;top:3px;width:8px;height:8px;border:2px solid #c2945a;pointer-events:none}
+[data-realm-theme="mortal"] #miniGear::before{left:3px;border-right:0;border-bottom:0}
+[data-realm-theme="mortal"] #miniGear::after{right:3px;border-left:0;border-bottom:0}
+[data-realm-theme="mortal"] .head{color:#80522e}
+[data-realm-theme="mortal"] .head button+button{color:#806448}
+[data-realm-theme="mortal"] .mini-slot,[data-realm-theme="mortal"] .slot,[data-realm-theme="mortal"] .bagcell23{--frame:#a38d73;--well:#e6d5b8;background:var(--frame)!important;filter:none}
+[data-realm-theme="mortal"] [data-quality30="0"]{--frame:#a39177!important;--well:#ded2bc!important}
+[data-realm-theme="mortal"] [data-quality30="1"]{--frame:#76965b!important;--well:#d4e3b7!important}
+[data-realm-theme="mortal"] [data-quality30="2"]{--frame:#6e99b5!important;--well:#c9e0ef!important}
+[data-realm-theme="mortal"] [data-quality30="3"]{--frame:#ae82bf!important;--well:#e5d4ee!important}
+[data-realm-theme="mortal"] [data-quality30="4"]{--frame:#bb9541!important;--well:#f7e3a7!important}
+[data-realm-theme="mortal"] [data-quality30="5"]{--frame:#c87866!important;--well:#f4d0bf!important}
+[data-realm-theme="mortal"] [data-quality30="6"]{--frame:#d4b653!important;--well:#fff0b6!important}
+[data-realm-theme="mortal"] .mini-slot::before,[data-realm-theme="mortal"] .slot::before,[data-realm-theme="mortal"] .bagcell23::before{inset:3px;box-shadow:inset 1px 2px #fff9df, inset -2px -2px #8e714c55,inset 0 0 0 1px #8b6b4440;background:linear-gradient(145deg,#ffffff40,transparent 62%),var(--well)}
+[data-realm-theme="mortal"] .mini-slot::after,[data-realm-theme="mortal"] .bagcell23:not(.empty23)::after,[data-realm-theme="mortal"] .slot::after{opacity:1;background:linear-gradient(#fff9e6,#fff9e6) top left/7px 2px no-repeat,linear-gradient(#fff9e6,#fff9e6) top left/2px 7px no-repeat,linear-gradient(#85623f88,#85623f88) bottom right/7px 2px no-repeat,linear-gradient(#85623f88,#85623f88) bottom right/2px 7px no-repeat}
+[data-realm-theme="mortal"] .mini-slot.blank,[data-realm-theme="mortal"] .bagcell23.empty23{--frame:#b79a72!important;--well:#d9bf98!important;opacity:1}
+[data-realm-theme="mortal"] .mini-slot.blank::before,[data-realm-theme="mortal"] .bagcell23.empty23::before{box-shadow:inset 2px 2px #a17b5055,inset -2px -2px #f4e2bd}
+[data-realm-theme="mortal"] #miniSlots .slot-name{color:#65472e;text-shadow:0 1px #fff4d4;font-size:10px}
+[data-realm-theme="mortal"] #miniSlots .mini-slot:not(.blank) .slot-name{font-size:10px}
+[data-realm-theme="mortal"] #miniSlots .slot-level,[data-realm-theme="mortal"] .baglevel23{color:#fff7e2;background:#5d432fdf;border:1px solid #fff2ce66;border-radius:2px;text-shadow:none;padding:1px 2px;font-size:10px;line-height:1.05}
+[data-realm-theme="mortal"] .itemicon{filter:drop-shadow(1px 2px 0 #684a303f)}
+[data-realm-theme="mortal"] .nav{background:linear-gradient(#f5e4c4,#e1c69c);border-top:3px solid #aa7b4b;box-shadow:inset 0 2px #fff5da;color:#69482c}
+[data-realm-theme="mortal"] .nav button:not(#chop) svg{background:#fff4d5;border:2px solid #b99970;clip-path:var(--pixel30);padding:3px;box-shadow:inset 0 0 0 2px #e4c89e}
+[data-realm-theme="mortal"] .nav #adventureBtn,[data-realm-theme="mortal"] #chopText{color:#805022;text-shadow:none}
+[data-realm-theme="mortal"] .nav small{background:#987044;color:#fff4d8}
+[data-realm-theme="mortal"] #axe{background:radial-gradient(circle at 35% 25%,#fff4b7,#ebc46e 54%,#ad723d 89%);box-shadow:0 0 0 2px #7f542e,0 0 0 4px #e3bd7c,0 3px 0 5px #9e744b55; border-color:#fff0bd}
+[data-realm-theme="mortal"] .overlay{background:#49372388}
+[data-realm-theme="mortal"] .sheet{color:var(--text30);background:var(--grain30);border:3px solid #9b6d42;border-radius:12px;box-shadow:inset 0 0 0 3px #e0b980,inset 0 0 0 5px #fff0ce,0 5px 0 #624128,0 10px 24px #4c301f45}
+[data-realm-theme="mortal"] .sheethead{background:linear-gradient(#fff0d4,#f1d9b0);border-bottom:2px solid #be945d;padding-inline:4px}
+[data-realm-theme="mortal"] .sheethead h2{color:#fff1d0;background:linear-gradient(#a87946,#80502d);border:2px solid #d3a56b;clip-path:var(--pixel30);padding:4px 13px;text-shadow:1px 2px #5e351e;font-size:17px}
+[data-realm-theme="mortal"] :is(.subbtn,.lock,.smallbtn,.close,.line select,.bagtools23 select,.bagdetailhead24 button,#fashions button,.steps19 button,#map20,.fr20,#speed20 strong,.map20 button,.deck21 button,.dew-bed button){color:#6d492d;background:linear-gradient(#fff3d8,#e4c89b);border:1px solid #b28a58;border-radius:4px;box-shadow:inset 0 1px #fff9e6,0 2px #b9956c}
+[data-realm-theme="mortal"] :is(.equip,.use,.choice20,.choices20 button:last-child,#fashions button[aria-pressed=true],.steps19 button[aria-pressed=true]){color:#684018;background:linear-gradient(#ffedb2,#e3b46c);border:1px solid #ac7c42;border-radius:4px;box-shadow:inset 0 2px #fff9d3,0 2px #a97642}
+[data-realm-theme="mortal"] .choices20 button:not(:last-child){background:linear-gradient(#dce8b6,#a3bf78);color:#46612e;border-color:#859f5b;border-radius:4px;box-shadow:0 2px #80995d}
+[data-realm-theme="mortal"] .danger{color:#fff2d6;background:linear-gradient(#c77f5a,#ac573e);border-color:#a35a43;border-radius:4px}
+[data-realm-theme="mortal"] :is(.summary,.task-box,.journey21,.try20,.bagcompare23){background:linear-gradient(#fff5dc,#ead5ae);color:#694b30;border:1px solid #c4a475;border-radius:5px;box-shadow:inset 0 1px #fff8e3}
+[data-realm-theme="mortal"] :is(.help,.settingsnote,.task-row small,.slotname,.task-box small,.journey21 small,.wear21 small,.tryFooter span,.muted20,.deck21 small,.worldCaption span,.shelf small){color:#806448}
+[data-realm-theme="mortal"] :is(.task-box b,.task-row b,.journey21 b,.save21,.wear21 b,#caption21,.worldCaption b,.gallery h4){color:#895a2c}
+[data-realm-theme="mortal"] .line,[data-realm-theme="mortal"] .task-row{border-bottom-color:#cfb289}
+[data-realm-theme="mortal"] .notice{color:#46703a}
+[data-realm-theme="mortal"] .q0{color:#695c4a}[data-realm-theme="mortal"] .q1{color:#4f792c}[data-realm-theme="mortal"] .q2{color:#356f9c}[data-realm-theme="mortal"] .q3{color:#8553a1}[data-realm-theme="mortal"] .q4{color:#94620f}[data-realm-theme="mortal"] .q5{color:#af4638}[data-realm-theme="mortal"] .q6{color:#937014}
+[data-realm-theme="mortal"] #sheetBody .wear21{background:radial-gradient(circle at 23% 55%,#f8e6b6,#e9d2a9 70%);border-color:#b58b58;border-radius:6px}
+[data-realm-theme="mortal"] .open21 span{background:#fff1d4d9;color:#78502d;border:1px solid #ba9364}
+[data-realm-theme="mortal"] .deck21 button b{color:#745334!important}
+[data-realm-theme="mortal"] #hero21,[data-realm-theme="mortal"] #tryCanvas{background:#e9d4ac;border-color:#bb925c;border-radius:6px}
+[data-realm-theme="mortal"] #sheetBody .shelf button,[data-realm-theme="mortal"] .shelf div{background:#f6e5c6;color:#735032;border:1px solid #c5a579;border-radius:5px}
+[data-realm-theme="mortal"] #tryScene span,[data-realm-theme="mortal"] #tryScene small{background:#fff1d5e8;color:#725032}
+[data-realm-theme="mortal"] #overlay.bagopen24 .sheet{padding-inline:8px;border:3px solid #9b6d42;border-radius:10px}
+[data-realm-theme="mortal"] .bagtop23,[data-realm-theme="mortal"] .bagtop23 b{color:#785033}
+[data-realm-theme="mortal"] .bagmeter23{--frame:#b18a59;--well:#d9bf94}
+[data-realm-theme="mortal"] .bagmeter23::before{box-shadow:inset 1px 2px #ac895b55}
+[data-realm-theme="mortal"] .bagfilters23 button,[data-realm-theme="mortal"] .bagtool23{--frame:#b48a59;--well:#eddbb8;color:#6f4b2e}
+[data-realm-theme="mortal"] .bagfilters23 button::before,[data-realm-theme="mortal"] .bagtool23::before,[data-realm-theme="mortal"] .bagdetail23::before{box-shadow:inset 1px 2px #fff8e1,inset -1px -2px #b38e5866}
+[data-realm-theme="mortal"] .bagfilters23 button[aria-pressed=true]{--frame:#90613c;--well:#ba8c55;color:#fff4d5}
+[data-realm-theme="mortal"] .baggrid23{background:#c9a77a44;box-shadow:inset 2px 2px #ad895e44,inset -2px -2px #fff2d7}
+[data-realm-theme="mortal"] .bagcell23.empty23::after{content:"";position:absolute;inset:36%;background:#b89a73;opacity:.5;clip-path:polygon(50% 0,60% 37%,100% 50%,60% 62%,50% 100%,38% 62%,0 50%,38% 37%);pointer-events:none}
+[data-realm-theme="mortal"] .bagcell23[aria-pressed=true]{--frame:#ac6b22!important;filter:none}
+[data-realm-theme="mortal"] .bagcell23[aria-pressed=true]::before{box-shadow:inset 0 0 0 2px #fff0a4,inset 0 0 0 4px #c78c3f}
+[data-realm-theme="mortal"] .bagmark23{color:#36813c;text-shadow:0 1px #fff5dc}
+[data-realm-theme="mortal"] .bagnew23{color:#8e511d;text-shadow:0 1px #fff5dc}
+[data-realm-theme="mortal"] .baglock23{fill:#79502d;filter:none}
+[data-realm-theme="mortal"] .bagdetail23{--well:#fff0d2;color:#6b492f}
+[data-realm-theme="mortal"] .bagdetail23 .drop{background:none;box-shadow:none}
+[data-realm-theme="mortal"] .bagdetailhead24,[data-realm-theme="mortal"] .bagcompare23 b{color:#80522c}
+[data-realm-theme="mortal"] .baghint23,[data-realm-theme="mortal"] .bagemptyhint24{color:#8b6c4a;text-shadow:none}
+[data-realm-theme="mortal"] #bagdetails23{box-shadow:0 5px 15px #67482760}
+[data-realm-theme="mortal"] #review{background:linear-gradient(#4839258a,#4d3625d9)}
+[data-realm-theme="mortal"] .paper18,[data-realm-theme="mortal"] .decision18{border-radius:7px;box-shadow:0 0 0 2px #785030,inset 0 0 0 2px #fff2c6,0 3px 10px #51341d55}
+[data-realm-theme="mortal"] .buttons18 button{border-radius:4px}
+[data-realm-theme="mortal"] #adventure{background:#f1dfbe;color:#69492e;--br:#b6905d;--hint:#82654a;--dark:#dfc69f}
+[data-realm-theme="mortal"] .top20,[data-realm-theme="mortal"] .desk20{background:var(--grain30);box-shadow:0 2px #b98d58,inset 0 0 0 2px #e6c99a}
+[data-realm-theme="mortal"] .desk20{box-shadow:0 -2px #b98d58,inset 0 2px #fef1cc}
+[data-realm-theme="mortal"] .row20 b,[data-realm-theme="mortal"] .headline20{color:#84542b;text-shadow:0 1px #fff3d0}
+[data-realm-theme="mortal"] #leave20{color:#8a5d33}
+[data-realm-theme="mortal"] .bars20 canvas{background:#eed5a8;border-color:#b88d56;box-shadow:0 2px #9e7347}
+[data-realm-theme="mortal"] .life{border-radius:3px;background:#997956;border-color:#d0a670}
+[data-realm-theme="mortal"] #round20{background:linear-gradient(#a77b47,#805332);color:#fff0d0;border-radius:0 0 5px 5px}
+[data-realm-theme="mortal"] #message20{background:#fff1d5e8;color:#66482b;border-color:#b49060;border-radius:4px}
+[data-realm-theme="mortal"] #weapon20,[data-realm-theme="mortal"] #numbers20{background:#f9e9c9;border-color:#bc9b70;border-radius:5px}
+[data-realm-theme="mortal"] #weapon20 em,[data-realm-theme="mortal"] #numbers20 span,[data-realm-theme="mortal"] #numbers20 b,[data-realm-theme="mortal"] #trail20{color:#765435}
+[data-realm-theme="mortal"] #trail20 i{background:#c6a87d;box-shadow:0 0 0 1px #99754c}
+[data-realm-theme="mortal"] #trail20 i.on{background:#eebc57}
+[data-realm-theme="mortal"] #actions20{border-color:#c9a577}
+[data-realm-theme="mortal"] #actions20 #go20,[data-realm-theme="mortal"] #speed20 strong{color:#805222}
+[data-realm-theme="mortal"] #auto20 i{background:#bb9d74;border-color:#a48254}
+[data-realm-theme="mortal"] #auto20.on i{background:#83aa5e}
+[data-realm-theme="mortal"] .panel20{background:var(--grain30);border:3px solid #ad7c45;box-shadow:inset 0 0 0 3px #e8c88d,0 5px #674726}
+[data-realm-theme="mortal"] .map20 button.done{color:#527b3c}
+[data-realm-theme="mortal"] .map20 button.current{border:2px solid #c19144;background:#ffe8b1}
+[data-realm-theme="mortal"] button:focus-visible,[data-realm-theme="mortal"] canvas:focus-visible{outline-color:#916027}
+@media(max-width:365px){[data-realm-theme="mortal"] .names span{font-size:11px;padding-inline:3px}[data-realm-theme="mortal"] #pathBtn{font-size:11px;padding-inline:4px}[data-realm-theme="mortal"] .stats span{gap:1px}[data-realm-theme="mortal"] #miniSlots .slot-name,[data-realm-theme="mortal"] #miniSlots .mini-slot:not(.blank) .slot-name{font-size:9px}}
 
 </style></head><body>
 <main class="garden" id="garden">
@@ -1600,7 +1736,7 @@ review.addEventListener('click',e=>{
 let pauseReviewUntil=0;
 
 function desc(i){return `敏+${agile(i)} · ${i.chapter==null?'旧藏':CHAPTER[i.chapter]} · Lv.${i.lv} · ${i.a?'攻+'+i.a+' ':''}${i.h?'血+'+i.h+' ':''}${i.d?'防+'+i.d:''}`}function affText(i){return i.aff.map(f=>STATS[f.k]+'+'+f.v+'%').join(' · ')}function inBag(i){return state.bag.some(x=>x.id===i.id)}function dropHTML(i,full=false){let d=delta(i),bag=inBag(i),worn=state.gear[i.s]?.id===i.id;return `<div class="iconbox q${i.q}">${icon(i)}</div><div class="dropinfo"><div class="iname q${i.q}">${Q[i.q]} · ${i.name}${i.locked?' 🔒':''}</div><div class="idesc">${desc(i)}</div>${full&&i.aff.length?`<div class="idesc">${affText(i)}</div>`:''}<div class="delta ${d<0?'bad':''}">${worn?'已装备':bag?'战力 '+(d>=0?'+':'')+d:'已分解'}</div></div>${bag?`<div class="itemactions"><button class="equip" data-equip="${i.id}">装备</button><button class="subbtn" data-sell="${i.id}" ${i.locked?'disabled':''}>分解 +${sellValue(i)}</button>${full?`<button class="lock" data-lock="${i.id}">${i.locked?'解锁':'锁定'}</button>`:''}</div>`:''}`}
-function render(){economyHUD();syncTier();
+function render(){document.documentElement.dataset.realmTheme=era()===0?'mortal':'legacy';document.querySelector('meta[name="theme-color"]').setAttribute('content',era()===0?'#f1e1c1':'#24392c');economyHUD();syncTier();
  $('trialBtn').classList.toggle('ready',!era()&&state.cult>=18);
  $('trialBtn').firstElementChild.textContent=era()?'信物':state.cult>=18&&road().clear===30?'可突破':'突破';
  $('adventureBtn').classList.toggle('ready',road().chests.some(Boolean));
@@ -1609,7 +1745,7 @@ function render(){economyHUD();syncTier();
 let stats=total();$('attackStat').textContent=fmt(stats.attack);$('hpStat').textContent=fmt(stats.hp);$('defStat').textContent=fmt(stats.def);$('bagCount').textContent=`${state.bag.length}/${MAXBAG}`;let t=total();$('gearCount').textContent=state.gear.filter(Boolean).length+'/8';const wornKey=era()+'|'+state.gear.map(i=>i?.id||0).join(',');
  if ($('miniSlots').dataset.gear!==wornKey){
  $('miniSlots').dataset.gear=wornKey;
- $('miniSlots').innerHTML=state.gear.map((i,s)=>`<button class="mini-slot ${i?'':'blank'}" style="--frame:${i?COL[i.q]:'#52796f'}" aria-label="查看${SLOTS[s]}"><div class="iconbox q${i?.q??0}">${i?icon(i):'<span class="empty21">＋</span>'}</div><div class="slot-copy"><span class="slot-name">${i?i.name:SLOTS[s]}</span><small class="slot-level">${i?'Lv.'+i.lv:'未装备'}</small></div></button>`).join('')}renderLatest()}
+ $('miniSlots').innerHTML=state.gear.map((i,s)=>`<button class="mini-slot ${i?'':'blank'}" data-quality30="${i?.q??0}" style="--frame:${i?COL[i.q]:'#52796f'}" aria-label="查看${SLOTS[s]}"><div class="iconbox q${i?.q??0}">${i?icon(i):'<span class="empty21">＋</span>'}</div><div class="slot-copy"><span class="slot-name">${i?i.name:SLOTS[s]}</span><small class="slot-level">${i?'Lv.'+i.lv:'未装备'}</small></div></button>`).join('')}renderLatest()}
 function renderLatest(){if(!lastItem){
     $('latest').querySelector('.idesc').textContent=state.dew?'点击灵树或下方灵斧，消耗 1 滴灵液':'灵树正在休养，前往任务采集晨露';
     return;
@@ -1623,7 +1759,7 @@ function showSheet(tab){if(judging)return;if(tab==='bag'&&modal!=='bag'){bagFilt
     $('sheetBody').innerHTML=(sheetNote?'<div class="notice" role="status">'+sheetNote+'</div>':'')+panel[1]();
     return;
   }
-  let t=total(),html='';$('sheetTitle').textContent={gear:'装备与属性',bag:'储物袋',record:'五境 · 万宝谱',settings:'游戏设置'}[modal];if(modal==='gear'){html=outfitPreview()+`<div class="summary">${REALMS[state.realm]} · ${name21(2)} · ${WOODS[era()]}<br>综合战力 <b>${fmt(power())}</b> · 攻击 ${fmt(t.attack)} · 生命 ${fmt(t.hp)} · 防御 ${fmt(t.def)}<br>暴击 +${t.crit}% · 灵石 +${t.stone}% · 修为 +${t.cult}%</div><div class="slots">${state.gear.map((i,s)=>`<button class="slot" style="--frame:${i?COL[i.q]:'#52796f'}" ${i?`data-detail="${i.id}"`:''}><div class="iconbox q${i?.q??0}">${i?icon(i):'<span class="empty21">＋</span>'}</div><div style="min-width:0"><div class="slotname">${SLOTS[s]}</div><strong class="q${i?.q??0}">${i?i.name:'未装备'}</strong><div class="slotname">${i?'战力 '+itemScore(i):'砍树获取'}</div></div></button>`).join('')}</div><div id="detail" class="help" style="margin-top:10px">点击装备查看属性或锁定。灵树场景始终使用伐树斧；冒险与试穿显示实穿武器。</div>`}else if(modal==='bag'){renderBag23();return;}else if(modal==='record'){let p=prob();html=`${gallery()}<div class="summary">累计挥砍 ${fmt(state.chops)} 次 · 分解 ${fmt(state.broken)} 件 · 灵树升级 ${state.upgrades} 次<br>最高掉落：<span class="q${state.bestQ}">${state.chops?Q[state.bestQ]:'暂无'}</span></div><h3 style="font-size:14px">当前掉落 · ${REALMS[state.realm]}</h3>${Q.map((q,i)=>`<div class="line"><span class="q${i}">${q}</span><span>${p[i].toFixed(2)}%</span><span>已得 ${state.qCounts[i]} 件</span></div>`).join('')}<p class="help">极品及以上保底：${state.rarePity}/50 次未出。连续 49 件未出极品及以上时，第 50 件至少为极品。表中为本境界基础概率。</p><p class="help">本次开放凡人冒险与首次炼气突破，后续大境挑战待开放。大境界突破时道袍、伐树斧、灵树和装备池一同变化。旧装备可保留。</p>`}else{html=`<div class="line"><span>普通掉落直接入袋</span><input type="checkbox" aria-label="普通掉落直接入袋" data-setting="skipCompare" ${state.settings.skipCompare?'checked':''}></div><p class="help">默认逐件对比。开启自动装备或分解后优先执行，再按入袋设置处理。珍品及以上始终手动选择。</p><div class="line"><span>自动装备战力更高的装备</span><input aria-label="自动装备" class="switch" data-setting="autoEquip" type="checkbox" ${state.settings.autoEquip?'checked':''}></div><div class="line"><span>自动分解低战力装备</span><select data-setting="autoBreak" aria-label="自动分解">${[-1,0,1,2,3].map(i=>`<option value="${i}" ${state.settings.autoBreak===i?'selected':''}>${i<0?'关闭':Q[i]+'及以下'}</option>`).join('')}</select></div><div class="line"><span>像素音效</span><input aria-label="音效" class="switch" data-setting="sound" type="checkbox" ${state.settings.sound?'checked':''}></div><div class="line"><span>减少动态粒子</span><input aria-label="减少动态粒子" class="switch" data-setting="reduced" type="checkbox" ${state.settings.reduced?'checked':''}></div><p class="help">一斧登仙 · V0.2.4 百兵入画<br>自动分解只处理未锁定且不提升战力的装备。数据保存在当前浏览器，清除浏览器数据会丢失存档。${storageError?'当前浏览器无法写入本地存档。':''}</p><div class="line"><button class="smallbtn" id="export">导出存档</button><button class="smallbtn" id="import">导入存档</button><input type="file" id="importFile" accept="application/json,.json" hidden></div><div class="line"><button class="choice20" data-new21>重新修炼</button>${past21?'<button class="smallbtn" data-prev21>恢复上一世</button>':''}</div>`}$('sheetBody').innerHTML=html}
+  let t=total(),html='';$('sheetTitle').textContent={gear:'装备与属性',bag:'储物袋',record:'五境 · 万宝谱',settings:'游戏设置'}[modal];if(modal==='gear'){html=outfitPreview()+`<div class="summary">${REALMS[state.realm]} · ${name21(2)} · ${WOODS[era()]}<br>综合战力 <b>${fmt(power())}</b> · 攻击 ${fmt(t.attack)} · 生命 ${fmt(t.hp)} · 防御 ${fmt(t.def)}<br>暴击 +${t.crit}% · 灵石 +${t.stone}% · 修为 +${t.cult}%</div><div class="slots">${state.gear.map((i,s)=>`<button class="slot" data-quality30="${i?.q??0}" style="--frame:${i?COL[i.q]:'#52796f'}" ${i?`data-detail="${i.id}"`:''}><div class="iconbox q${i?.q??0}">${i?icon(i):'<span class="empty21">＋</span>'}</div><div style="min-width:0"><div class="slotname">${SLOTS[s]}</div><strong class="q${i?.q??0}">${i?i.name:'未装备'}</strong><div class="slotname">${i?'战力 '+itemScore(i):'砍树获取'}</div></div></button>`).join('')}</div><div id="detail" class="help" style="margin-top:10px">点击装备查看属性或锁定。灵树场景始终使用伐树斧；冒险与试穿显示实穿武器。</div>`}else if(modal==='bag'){renderBag23();return;}else if(modal==='record'){let p=prob();html=`${gallery()}<div class="summary">累计挥砍 ${fmt(state.chops)} 次 · 分解 ${fmt(state.broken)} 件 · 灵树升级 ${state.upgrades} 次<br>最高掉落：<span class="q${state.bestQ}">${state.chops?Q[state.bestQ]:'暂无'}</span></div><h3 style="font-size:14px">当前掉落 · ${REALMS[state.realm]}</h3>${Q.map((q,i)=>`<div class="line"><span class="q${i}">${q}</span><span>${p[i].toFixed(2)}%</span><span>已得 ${state.qCounts[i]} 件</span></div>`).join('')}<p class="help">极品及以上保底：${state.rarePity}/50 次未出。连续 49 件未出极品及以上时，第 50 件至少为极品。表中为本境界基础概率。</p><p class="help">本次开放凡人冒险与首次炼气突破，后续大境挑战待开放。大境界突破时道袍、伐树斧、灵树和装备池一同变化。旧装备可保留。</p>`}else{html=`<div class="line"><span>普通掉落直接入袋</span><input type="checkbox" aria-label="普通掉落直接入袋" data-setting="skipCompare" ${state.settings.skipCompare?'checked':''}></div><p class="help">默认逐件对比。开启自动装备或分解后优先执行，再按入袋设置处理。珍品及以上始终手动选择。</p><div class="line"><span>自动装备战力更高的装备</span><input aria-label="自动装备" class="switch" data-setting="autoEquip" type="checkbox" ${state.settings.autoEquip?'checked':''}></div><div class="line"><span>自动分解低战力装备</span><select data-setting="autoBreak" aria-label="自动分解">${[-1,0,1,2,3].map(i=>`<option value="${i}" ${state.settings.autoBreak===i?'selected':''}>${i<0?'关闭':Q[i]+'及以下'}</option>`).join('')}</select></div><div class="line"><span>像素音效</span><input aria-label="音效" class="switch" data-setting="sound" type="checkbox" ${state.settings.sound?'checked':''}></div><div class="line"><span>减少动态粒子</span><input aria-label="减少动态粒子" class="switch" data-setting="reduced" type="checkbox" ${state.settings.reduced?'checked':''}></div><p class="help">一斧登仙 · V0.3.0 稻香凡尘<br>自动分解只处理未锁定且不提升战力的装备。数据保存在当前浏览器，清除浏览器数据会丢失存档。${storageError?'当前浏览器无法写入本地存档。':''}</p><div class="line"><button class="smallbtn" id="export">导出存档</button><button class="smallbtn" id="import">导入存档</button><input type="file" id="importFile" accept="application/json,.json" hidden></div><div class="line"><button class="choice20" data-new21>重新修炼</button>${past21?'<button class="smallbtn" data-prev21>恢复上一世</button>':''}</div>`}$('sheetBody').innerHTML=html}
 const HERO_ART = "assets/v022/hero.webp";
 const canvas = $('scene');
 const ctx = canvas.getContext('2d');
@@ -2974,7 +3110,7 @@ function bagPanel23(){
  const items=bagItems23();if(!items.some(i=>i.id===bagSelected23))bagSelected23=null;
  const count=state.bag.length,eligible=bagEligible23().length;
  const lock='<svg class="baglock23" viewBox="0 0 10 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h4v1h1v4h1v6H1V5h1V1h1zM4 2v3h2V2zM4 7v2h2V7z" fill-rule="evenodd"/></svg>';
- const cells=items.map(i=>'<button class="bagcell23" style="--frame:'+COL[i.q]+'" data-bagitem23="'+i.id+'" aria-label="'+Q[i.q]+' '+i.name+' '+i.lv+'级'+(i.locked?' 已锁定':'')+'" aria-pressed="'+(i.id===bagSelected23)+'"><span class="iconbox">'+icon(i)+'</span>'+(delta(i)>0?'<span class="bagmark23">▲</span>':'')+(i.locked?lock:'')+(lastItem?.id===i.id?'<span class="bagnew23">新</span>':'')+'<span class="baglevel23">Lv.'+i.lv+'</span></button>').join('');
+ const cells=items.map(i=>'<button class="bagcell23" data-quality30="'+i.q+'" style="--frame:'+COL[i.q]+'" data-bagitem23="'+i.id+'" aria-label="'+Q[i.q]+' '+i.name+' '+i.lv+'级'+(i.locked?' 已锁定':'')+'" aria-pressed="'+(i.id===bagSelected23)+'"><span class="iconbox">'+icon(i)+'</span>'+(delta(i)>0?'<span class="bagmark23">▲</span>':'')+(i.locked?lock:'')+(lastItem?.id===i.id?'<span class="bagnew23">新</span>':'')+'<span class="baglevel23">Lv.'+i.lv+'</span></button>').join('');
  const blankCount=bagFilter23==='all'?Math.max(0,MAXBAG-items.length):Math.max(0,Math.ceil(Math.max(6,items.length)/6)*6-items.length);
  return '<div class="bag23"><div class="bagtop23"><span>储物空间 <b>'+count+' / '+MAXBAG+'</b></span><span>'+(count>=MAXBAG?'已满':MAXBAG-count+' 格空闲')+'</span></div><div class="bagmeter23 '+(count>=MAXBAG*.85?'full23':'')+'" aria-hidden="true"><span style="width:'+count/MAXBAG*100+'%"></span></div><div class="bagfilters23">'+bagLabels23.map(([key,label])=>'<button data-bagfilter23="'+key+'" aria-pressed="'+(bagFilter23===key)+'">'+label+'</button>').join('')+'</div><div class="bagtools23"><select id="bagsort23" aria-label="背包排序">'+[['quality','品质优先'],['level','等级优先'],['power','战力提升'],['new','最近获得']].map(([key,label])=>'<option value="'+key+'" '+(bagSort23===key?'selected':'')+'>'+label+'</option>').join('')+'</select><button class="bagtool23" data-bagorganize23>整理</button><button class="bagtool23" data-zoom21>实穿</button></div><div class="baggrid23" id="baggrid23" aria-label="储物格">'+cells+'<button class="bagcell23 empty23" data-bagempty24 aria-label="空储物格"></button>'.repeat(blankCount)+'</div>'+(items.length?'':'<div class="bagemptyhint24">'+(bagFilter23==='all'?'储物袋空空如也':'该分类暂无装备')+'</div>')+'<div id="bagdetails23">'+bagDetail23(items.find(i=>i.id===bagSelected23))+'</div><div class="bagfooter24"><button class="bagtool23" data-bagbatch23 '+(eligible?'':'disabled')+'>分解低阶劣装 · '+eligible+' 件</button><p class="baghint23">仅分解未锁定、无战力提升且符合自动分解品质上限的装备（关闭时仅凡品）。满包时可整理后继续选择。</p></div></div>'
 }
