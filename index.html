@@ -1147,7 +1147,9 @@ function resetArt22(){
  scenes.clear();outfits.clear();cloth21.clear();bestiary.clear();iconBook.clear();thumbs.clear();
  stageWasActive=true;render();if(active20){refresh20();field20()}if(modal&&!judging)refreshSheet();
 }
+const fallbackLand22=new Map(),fallbackDolls22=new Map();
 function fallbackLandscape22(t){
+ if(fallbackLand22.has(t))return fallbackLand22.get(t);
  const g=surface20(880,704),P=[['#70c4be','#d2e6ad','#366d55','#79a446'],['#6dc3cb','#d7f2bf','#386d54','#69a855'],['#76c7c7','#d0f4e0','#387866','#65ac6b'],['#e9b67c','#ffdfad','#855a3e','#b2a34b'],['#868cce','#dfceff','#615a9a','#a496d7']][t];
  const block=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
  const path=(p,c)=>{g.fillStyle=c;g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()};
@@ -1159,14 +1161,10 @@ function fallbackLandscape22(t){
  path([[625,502],[644,332],[624,259],[648,283],[672,337],[675,474],[694,519]],'#93643f');
  for(let j=0;j<35;j++){const x=345+(j*107)%480,y=39+(j*79)%270,w=90+(j%4)*24,h=53+(j%3)*17;block(x,y+16,w,h,P[2]);block(x+13,y,w-26,h,P[3]);block(x+24,y+4,w-49,13,j%2?'#a2cb68':'#cee39a')}
  for(let j=0;j<12;j++)block(420+(j*79)%365,80+(j*61)%205,11,11,GROVE[t].tone);
- return g.canvas
+ fallbackLand22.set(t,g.canvas);return g.canvas
 }
-function fallbackBody22(k,t){
- if(imageReady22(sprite)){
-  const g=surface20(162);g.drawImage(sprite,k*160,t*160,160,160,0,0,162,162);
-  // Original full sprite already has its own axe; only use as a last-resort
-  // garden image, never add a second weapon to it.
- }
+function fallbackBody22(k,t,coat=1){
+ const key=[k,t,coat].join('|');if(fallbackDolls22.has(key))return fallbackDolls22.get(key);
  const g=surface20(162),robe=['#b49a72','#76af9c','#5497ab','#7d77b0','#b087cf'][t]||'#b49a72';
  const fill=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
  const shape=(p,c)=>{g.fillStyle=c;g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()};
@@ -1183,10 +1181,11 @@ function fallbackBody22(k,t){
  fill(60,101,44,8,'#54362c');fill(79,102,8,5,'#e2b666');
  shape([[62,110],[82,110],[78,145],[54,145]],'#4b4a46');shape([[84,110],[101,110],[116,143],[90,143]],'#3f4846');
  fill(48,142,30,10,dark);fill(91,141,32,11,dark);
- const [xs,ys]=grips21[k],px=xs[1],py=ys[1];
+ const [xs,ys]=grips21[k],px=xs[coat],py=ys[coat];
  shape([[94,78+dy],[104,76+dy],[px+3,py-7],[px+5,py+5],[px-9,py+10],[86,93]],robe);
  fill(px-5,py-5,11,12,shadow);fill(px-4,py-6,9,9,skin);
- return g.canvas
+ if(fallbackDolls22.size>=18)fallbackDolls22.delete(fallbackDolls22.keys().next().value);
+ fallbackDolls22.set(key,g.canvas);return g.canvas
 }
 const inventoryArt=texture('assets/v022/inventory.webp');
 function toolSprite(g,key,t){
@@ -1651,7 +1650,7 @@ function dance(g,t,now,elapsed,progress,point){
  let frame=0;
  if(progress>=0)while(frame<5&&progress>=FRAME_TIME[frame+1])frame++;
  const pose=FRAMES[frame],calm=calmMotion(),sec=calm?0:now/1000;
- if(!imageReady22(sprite)||!imageReady22(layers)||(t===era()||modal!=='record')){displayTier=t;try{mortalSwing(g,now,progress,point)}finally{displayTier=null}}else{
+ if(!imageReady22(sprite)||(imageReady22(layers)&&(t===era()||modal!=='record'))){displayTier=t;try{mortalSwing(g,now,progress,point)}finally{displayTier=null}}else{
  const [tipX,tipY]=GROVE[t].tip;
  const scale=2.12;
  const foot=FPOS[t];
@@ -1710,12 +1709,7 @@ function dance(g,t,now,elapsed,progress,point){
    }
  }
 }
-function drawPortrait(){
- return portrait20($('face'));
- const g=$('face').getContext('2d'),t=era();
- g.imageSmoothingEnabled=false;g.clearRect(0,0,92,92);
- g.drawImage(sprite,36,t*160+24,80,80,0,0,92,92)
-}
+function drawPortrait(){portrait20($('face'))}
 let breezeAt=-Infinity;
 function renderWild(now){
  const t=era(),elapsed=now-hitAt;
@@ -2210,7 +2204,7 @@ const layers=texture('assets/v022/outfits.webp'),creatures=texture('assets/v022/
 const outfits=new Map(),bestiary=new Map();
 function surface20(w,h=w){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingEnabled=false;return g}
 function clothed(k,hat,coat,feet){
- if(!imageReady22(layers))return fallbackBody22(k,stage21());
+ if(!imageReady22(layers))return fallbackBody22(k,stage21(),coat);
  const key=[hat,coat,feet,k].join('');
  if(outfits.has(key))return outfits.get(key);
  const g=surface20(162);
@@ -2236,14 +2230,15 @@ function clothed(k,hat,coat,feet){
     }
    }g.putImageData(a,0,0)
  }
- if(!visible22(g.canvas))return fallbackBody22(k,stage21());
+ if(!visible22(g.canvas))return fallbackBody22(k,stage21(),coat);
+ if(outfits.size>=20)outfits.delete(outfits.keys().next().value);
  outfits.set(key,g.canvas);return g.canvas
 }
 function tool20(g,w,k,c,progress=0){
  const [xs,ys]=grips21[k],x=xs[c],y=ys[c];
  g.save();g.translate(x,y);
  function stroke(points,col,width){
-  g.beginPath();points.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.strokeStyle=col;g.lineWidth=width;g.stroke()
+  g.beginPath();points.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.strokeStyle=col;g.lineWidth=Math.max(1,width*.88);g.stroke()
  }
  function shape(points,col){
   stroke(points.concat([points[0]]),'#211818',3);g.fillStyle=col;g.fill()
@@ -2320,9 +2315,9 @@ function tailored21(k){
  const [,hat,coat,feet]=look20(),h=piece21(1),c=piece21(2),f=piece21(5),tier=stage21();
  const key=[k,tier,kind21(h),kind21(c),kind21(f)].join('|');
  if(cloth21.has(key))return cloth21.get(key);
- if(!imageReady22(layers))return fallbackBody22(k,tier);
+ if(!imageReady22(layers))return fallbackBody22(k,tier,coat);
  const g=surface20(162);g.drawImage(clothed(k,hat,coat,feet),0,0);
- if(!visible22(g.canvas))return fallbackBody22(k,tier);
+ if(!visible22(g.canvas))return fallbackBody22(k,tier,coat);
  const color=(hex)=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
  const dim=[[72,77,67,77,78],[71,75,66,77,78],[66,71,62,73,74]][coat][k];
  const foot=coat===2?134:[139,0,139,137,137][k];
@@ -2377,19 +2372,11 @@ function tailored21(k){
    const pairs=[[62,108],[0,0],[46,113],[34,112],[32,109]][k];
    for(let j=0;j<2;j++){g.fillStyle=f.chapter===3?'#ffe07b':'#e3dab7';g.fillRect(pairs[j]-8,foot+4,17,2)}
  }
- if(cloth21.size>144)cloth21.clear();
- if(!visible22(g.canvas))return fallbackBody22(k,tier);
+ if(cloth21.size>=32)cloth21.delete(cloth21.keys().next().value);
+ if(!visible22(g.canvas))return fallbackBody22(k,tier,coat);
  cloth21.set(key,g.canvas);return g.canvas
 }
 const grips21=[[[110,113,116],[108,108,107]],[[121,118,118],[90,89,85]],[[116,121,120],[52,50,46]],[[123,128,129],[87,87,83]],[[135,136,137],[84,84,80]]];
-function oldHigherTool21(g,it,k,x,y){
- const q=it.name,axe=/斧/.test(q),long=/剑|枪|笛|笔|琴/.test(q),fan=/扇|伞/.test(q);
- const [size,dx,dy]=axe?[88,19,37]:long?[82,12,37]:fan?[77,23,38]:[58,24,33];
- g.save();g.translate(x,y);
- g.rotate((k===0?(axe?.92:long?.12:.08):k===1?-.25:k===2?-1.4:.73)+(axe?-.23:0));
- g.drawImage(kitImage(it).bitmap,-dx*size/48,-dy*size/48,size,size);
- g.restore()
-}
 // Handheld art is purpose-built at the character's scale, never a bag icon.
 function axe22(g,k,x,y,t){
  const tilt=[-.60,-.84,-1.88,-.28,.13][k]??0;
@@ -2464,7 +2451,8 @@ function doll(g,k,x,y,h,w=weapon21(),progress=0,working=false){
 }
 function portrait20(can){
  const g=can.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,can.width,can.height);
- g.drawImage(tailored21(0),32,0,98,98,0,0,can.width,can.height)
+ if(!imageReady22(layers)&&imageReady22(sprite))g.drawImage(sprite,36,stage21()*160+24,80,80,0,0,can.width,can.height);
+ else g.drawImage(tailored21(0),32,0,98,98,0,0,can.width,can.height)
 }
 function mortalSwing(g,time,progress,point){
  const k=progress<0||progress>.94?0:progress<.12?1:progress<IMPACT?2:progress<.78?3:1;
