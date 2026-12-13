@@ -689,6 +689,25 @@ header{padding-inline:7px;gap:6px}#portrait{width:43px}.names b{font-size:16px}
 @media(max-height:675px){.garden{--growth31:46px;--gear31:clamp(108px,22dvh,155px);--loot31:28px;--nav31:63px}.growth{padding:1px 5px}.nav #axe{width:48px;height:48px}.nav>button>svg,.nav>button>canvas,.nav #adventureBtn svg{width:36px;height:36px}.nav #chopText{font-size:11px}#miniGear{grid-template-rows:24px minmax(0,1fr)}[data-realm-theme="mortal"] #miniGear{border-width:6px;grid-template-rows:23px minmax(0,1fr)}[data-realm-theme="mortal"] .growth{border-width:6px}.stats span{font-size:11px}.rank #cultText{font-size:11px}}
 @media(max-width:350px){.stats span{font-size:10px;gap:1px}.stats span svg{width:12px;height:12px}#miniSlots{gap:3px}.nav>button{font-size:10px}.bagfooter24 .bagtool23,.bagfooter24 select{font-size:10px}.card31{padding:4px}.card31 .item31{flex-direction:column;align-items:start}}
 
+
+/* V0.3.1 compact-screen guardrails: account for frame, row heights and safe area */
+.garden{--growth31:62px;--nav31:clamp(76px,10.8dvh,98px)}
+.growth .rank{grid-template-rows:minmax(0,1fr)}
+.growth #trialBtn{min-height:20px;line-height:1.1;padding:0}
+.growth #trialBtn::after{inset:0}
+.growth #trialBtn span{display:inline-block;line-height:1.1;padding:2px 5px}
+.growth .stats{min-height:17px}
+[data-realm-theme="mortal"] .growth{border-width:7px}
+.nav #axe{width:clamp(43px,7.8dvh,66px);height:clamp(43px,7.8dvh,66px)}
+.nav>button{height:auto;min-height:0;align-self:end}
+#miniSlots .mini-slot .iconbox{max-height:calc(100% - 4px);overflow:hidden}
+#miniSlots .mini-slot .itemicon{width:100%;height:100%;object-fit:contain}
+#latest .dropinfo>b{font-size:11px;white-space:nowrap;flex:none}
+[data-realm-theme="mortal"] .bagcell23[aria-pressed=true]{--frame:#ac6b22!important}
+[data-realm-theme="mortal"] .sheethead h2{min-width:0}
+@media(max-height:675px){.garden{--growth31:52px;--nav31:67px}.nav #axe{width:43px;height:43px}[data-realm-theme="mortal"] .growth{border-width:5px}.growth #trialBtn{min-height:18px}.growth #trialBtn span{padding-block:1px}}
+@media(max-height:540px){.garden{--growth31:49px;--gear31:105px;--loot31:27px;--nav31:60px}.nav #axe{width:36px;height:36px}.nav>button>svg,.nav>button>canvas,.nav #adventureBtn svg{width:31px;height:31px}.nav #chopText{font-size:10px}}
+
 </style></head><body>
 <main class="garden" id="garden">
   <section class="vista" id="sceneWrap">
