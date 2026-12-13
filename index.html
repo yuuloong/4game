@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#24392c"><title>一斧登仙 · V0.2.3 乾坤纳宝</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#24392c"><title>一斧登仙 · V0.2.4 百兵入画</title><style>
 :root{--gold:#ffda87;--ink:#ffe9bc;--muted:#bcd2c4;--green:#bceda8;--shadow:#0e302a;--edge:#52776a;--panel:#234b42;--panel2:#345d4c;--bg:#12382f;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:#0d2929;color:var(--ink);font:14px/1.3 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;overscroll-behavior:none}
@@ -399,6 +399,43 @@ header{padding-inline:7px;gap:6px}#portrait{width:43px}.names b{font-size:16px}
 .bagcompare23{padding:7px;background:#102e27;border-left:3px solid #8fa77b;color:#c9dcc4;line-height:1.5;overflow-wrap:anywhere}.bagcompare23 b{color:#f4ddb0}.baghint23{font-size:11px;color:#c1d5ba;line-height:1.45;margin:0}
 @media(max-width:350px){.bagcell23{padding:5px}.baggrid23{gap:3px}.bagfilters23 button{font-size:11px}.baglevel23,.bagnew23{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.bag23 *{animation:none!important;transition:none!important}}
+
+
+/* V0.2.4 — rounded square pixel slots and complete inventory */
+#miniSlots{justify-items:center;align-items:center;gap:4px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+#miniSlots .mini-slot{width:auto;height:100%;max-width:100%;min-height:0;aspect-ratio:1;display:grid;place-items:center;padding:5px;position:relative}
+#miniSlots .mini-slot .iconbox{width:82%;max-width:48px;height:auto;aspect-ratio:1;margin:0;align-self:center}
+#miniSlots .slot-copy{position:absolute;inset:0;pointer-events:none;display:block}
+#miniSlots .slot-name{position:absolute;top:4px;left:4px;right:4px;text-align:center;font-size:9px;line-height:1.1;text-shadow:1px 1px #0a211a;color:#efe0b6}
+#miniSlots .slot-level{position:absolute;bottom:4px;right:4px;font-size:9px;text-shadow:1px 1px #0a211a;line-height:1.1}
+#miniSlots .blank .slot-level{display:none}
+#miniSlots .blank .iconbox{opacity:.65}
+#miniSlots .mini-slot:not(.blank) .slot-name{font-size:9px}
+#miniSlots .mini-slot,.bagcell23{clip-path:polygon(7px 0,calc(100% - 7px) 0,calc(100% - 7px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,calc(100% - 2px) 4px,calc(100% - 2px) 7px,100% 7px,100% calc(100% - 7px),calc(100% - 2px) calc(100% - 7px),calc(100% - 2px) calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) calc(100% - 2px),calc(100% - 7px) calc(100% - 2px),calc(100% - 7px) 100%,7px 100%,7px calc(100% - 2px),4px calc(100% - 2px),4px calc(100% - 4px),2px calc(100% - 4px),2px calc(100% - 7px),0 calc(100% - 7px),0 7px,2px 7px,2px 4px,4px 4px,4px 2px,7px 2px)}
+#overlay.bagopen24{padding: max(3px,env(safe-area-inset-top)) 4px max(3px,env(safe-area-inset-bottom));align-items:center}
+#overlay.bagopen24 .sheet{width:min(100%,510px);height:100%;max-height:none;display:flex;flex-direction:column;overflow:hidden;padding:0 8px 7px;border-radius:13px}
+#overlay.bagopen24 .sheethead{padding:5px 1px;flex:none;position:relative;min-height:36px;gap:5px}
+#overlay.bagopen24 .sheethead h2{font-size:17px}
+#overlay.bagopen24 .sheethead .close{min-height:33px;padding:0 10px}
+#overlay.bagopen24 #sheetBody{display:flex;flex:1;min-height:0;min-width:0}
+.bag23{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;gap:4px}
+.bagtop23{font-size:12px;line-height:1.1}.bagmeter23{height:8px;flex:none}
+.bagfilters23 button,.bagtools23 .bagtool23,.bagtools23 select{min-height:29px;font-size:12px;padding:3px}
+.baggrid23{flex:1;min-height:0;min-width:0;max-height:none;grid-template-columns:repeat(6,var(--bagcell24,42px));grid-auto-rows:var(--bagcell24,42px);gap:3px;align-content:center;justify-content:center;overflow:auto;padding:3px;scrollbar-width:none}
+.bagcell23{height:100%;width:100%;padding:5px;min-height:0;min-width:0}
+.bagcell23 .iconbox{max-width:100%;width:100%;height:auto}
+.baglevel23{right:4px;bottom:3px;font-size:9px}.bagmark23,.bagnew23{font-size:9px;left:4px}.bagmark23{top:4px}.bagnew23{bottom:3px}.baglock23{right:4px;top:4px;width:9px;height:10px}
+.bagcell23.empty23{cursor:pointer}
+.bagfooter24{display:flex;align-items:center;gap:5px;flex:none}
+.bagfooter24 .bagtool23{min-height:33px;flex:1}
+.bagfooter24 .baghint23{flex:1;font-size:10px;line-height:1.2}
+#bagdetails23{position:absolute;left:4px;right:4px;bottom:40px;z-index:4;max-height:56%;overflow:auto;box-shadow:0 5px 18px #031b17aa}
+#bagdetails23:empty{display:none}#bagdetails23.top24{bottom:auto;top:4px}
+.bagdetail23{padding:8px;gap:5px}.bagdetail23 .itemactions button{min-height:34px}
+.bagdetailhead24{display:flex;justify-content:space-between;align-items:center;color:#ffe0a0;font-size:12px}
+.bagdetailhead24 button{min-width:34px;min-height:28px;background:#385b48;border:1px solid #a7b589;border-radius:5px}
+.bagemptyhint24{position:absolute;top:46%;left:0;right:0;text-align:center;pointer-events:none;color:#e2d7a9;font-size:12px;text-shadow:1px 2px #13271e}
+@media(max-height:590px){#overlay.bagopen24 .sheethead{min-height:30px;padding:2px}.bag23{gap:2px}.bagtools23 .bagtool23,.bagtools23 select,.bagfilters23 button{min-height:26px}.bagfooter24 .bagtool23{min-height:28px}.bagfooter24 .baghint23{font-size:9px}}
 
 </style></head><body>
 <main class="garden" id="garden">
@@ -1579,14 +1616,14 @@ function renderLatest(){if(!lastItem){
   }const card=$('latest');
  const key=[lastItem.id,lastItem.locked,delta(lastItem),inBag(lastItem),state.gear[lastItem.s]?.id].join(':');
  if(card.dataset.prev!==key){card.innerHTML=dropHTML(lastItem);card.dataset.prev=key}card.style.borderColor=COL[lastItem.q]}
-function showSheet(tab){if(judging)return;if(tab==='bag'&&modal!=='bag'){bagFilter23='all';bagSelected23=null;}if(tab==='record'){inspectTier=era();tryTime=-Infinity;tryPainted=-Infinity;}sheetNote='';modal=tab;document.querySelector('.sheet').scrollTop=0;$('overlay').hidden=false;refreshSheet()}function closeSheet(){if(modal==='storm')return;modal='';if(active20&&!award){refresh20();if(!run)field20()}$('overlay').hidden=true;document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'))}function refreshSheet(){if(!modal||customSheet())return;if(modal==='gear'||modal==='bag')queueMicrotask(paintFit);
+function showSheet(tab){if(judging)return;if(tab==='bag'&&modal!=='bag'){bagFilter23='all';bagSelected23=null;}if(tab==='record'){inspectTier=era();tryTime=-Infinity;tryPainted=-Infinity;}sheetNote='';modal=tab;document.querySelector('.sheet').scrollTop=0;$('overlay').hidden=false;refreshSheet()}function closeSheet(){if(modal==='storm')return;modal='';if(active20&&!award){refresh20();if(!run)field20()}$('overlay').hidden=true;document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'))}function refreshSheet(){$('overlay').classList.toggle('bagopen24',modal==='bag');if(!modal||customSheet())return;if(modal==='gear'||modal==='bag')queueMicrotask(paintFit);
   const panel = {tasks:['灵泉任务',taskPanel],market:['青云坊市',marketPanel],tree:['灵树养成',spiritPanel]}[modal];
   if (panel) {
     $('sheetTitle').textContent=panel[0];
     $('sheetBody').innerHTML=(sheetNote?'<div class="notice" role="status">'+sheetNote+'</div>':'')+panel[1]();
     return;
   }
-  let t=total(),html='';$('sheetTitle').textContent={gear:'装备与属性',bag:'储物袋',record:'五境 · 万宝谱',settings:'游戏设置'}[modal];if(modal==='gear'){html=outfitPreview()+`<div class="summary">${REALMS[state.realm]} · ${name21(2)} · ${WOODS[era()]}<br>综合战力 <b>${fmt(power())}</b> · 攻击 ${fmt(t.attack)} · 生命 ${fmt(t.hp)} · 防御 ${fmt(t.def)}<br>暴击 +${t.crit}% · 灵石 +${t.stone}% · 修为 +${t.cult}%</div><div class="slots">${state.gear.map((i,s)=>`<button class="slot" style="--frame:${i?COL[i.q]:'#52796f'}" ${i?`data-detail="${i.id}"`:''}><div class="iconbox q${i?.q??0}">${i?icon(i):'<span class="empty21">＋</span>'}</div><div style="min-width:0"><div class="slotname">${SLOTS[s]}</div><strong class="q${i?.q??0}">${i?i.name:'未装备'}</strong><div class="slotname">${i?'战力 '+itemScore(i):'砍树获取'}</div></div></button>`).join('')}</div><div id="detail" class="help" style="margin-top:10px">点击装备查看属性或锁定。灵树场景始终使用伐树斧；冒险与试穿显示实穿武器。</div>`}else if(modal==='bag'){renderBag23();return;}else if(modal==='record'){let p=prob();html=`${gallery()}<div class="summary">累计挥砍 ${fmt(state.chops)} 次 · 分解 ${fmt(state.broken)} 件 · 灵树升级 ${state.upgrades} 次<br>最高掉落：<span class="q${state.bestQ}">${state.chops?Q[state.bestQ]:'暂无'}</span></div><h3 style="font-size:14px">当前掉落 · ${REALMS[state.realm]}</h3>${Q.map((q,i)=>`<div class="line"><span class="q${i}">${q}</span><span>${p[i].toFixed(2)}%</span><span>已得 ${state.qCounts[i]} 件</span></div>`).join('')}<p class="help">极品及以上保底：${state.rarePity}/50 次未出。连续 49 件未出极品及以上时，第 50 件至少为极品。表中为本境界基础概率。</p><p class="help">本次开放凡人冒险与首次炼气突破，后续大境挑战待开放。大境界突破时道袍、伐树斧、灵树和装备池一同变化。旧装备可保留。</p>`}else{html=`<div class="line"><span>普通掉落直接入袋</span><input type="checkbox" aria-label="普通掉落直接入袋" data-setting="skipCompare" ${state.settings.skipCompare?'checked':''}></div><p class="help">默认逐件对比。开启自动装备或分解后优先执行，再按入袋设置处理。珍品及以上始终手动选择。</p><div class="line"><span>自动装备战力更高的装备</span><input aria-label="自动装备" class="switch" data-setting="autoEquip" type="checkbox" ${state.settings.autoEquip?'checked':''}></div><div class="line"><span>自动分解低战力装备</span><select data-setting="autoBreak" aria-label="自动分解">${[-1,0,1,2,3].map(i=>`<option value="${i}" ${state.settings.autoBreak===i?'selected':''}>${i<0?'关闭':Q[i]+'及以下'}</option>`).join('')}</select></div><div class="line"><span>像素音效</span><input aria-label="音效" class="switch" data-setting="sound" type="checkbox" ${state.settings.sound?'checked':''}></div><div class="line"><span>减少动态粒子</span><input aria-label="减少动态粒子" class="switch" data-setting="reduced" type="checkbox" ${state.settings.reduced?'checked':''}></div><p class="help">一斧登仙 · V0.2.3 乾坤纳宝<br>自动分解只处理未锁定且不提升战力的装备。数据保存在当前浏览器，清除浏览器数据会丢失存档。${storageError?'当前浏览器无法写入本地存档。':''}</p><div class="line"><button class="smallbtn" id="export">导出存档</button><button class="smallbtn" id="import">导入存档</button><input type="file" id="importFile" accept="application/json,.json" hidden></div><div class="line"><button class="choice20" data-new21>重新修炼</button>${past21?'<button class="smallbtn" data-prev21>恢复上一世</button>':''}</div>`}$('sheetBody').innerHTML=html}
+  let t=total(),html='';$('sheetTitle').textContent={gear:'装备与属性',bag:'储物袋',record:'五境 · 万宝谱',settings:'游戏设置'}[modal];if(modal==='gear'){html=outfitPreview()+`<div class="summary">${REALMS[state.realm]} · ${name21(2)} · ${WOODS[era()]}<br>综合战力 <b>${fmt(power())}</b> · 攻击 ${fmt(t.attack)} · 生命 ${fmt(t.hp)} · 防御 ${fmt(t.def)}<br>暴击 +${t.crit}% · 灵石 +${t.stone}% · 修为 +${t.cult}%</div><div class="slots">${state.gear.map((i,s)=>`<button class="slot" style="--frame:${i?COL[i.q]:'#52796f'}" ${i?`data-detail="${i.id}"`:''}><div class="iconbox q${i?.q??0}">${i?icon(i):'<span class="empty21">＋</span>'}</div><div style="min-width:0"><div class="slotname">${SLOTS[s]}</div><strong class="q${i?.q??0}">${i?i.name:'未装备'}</strong><div class="slotname">${i?'战力 '+itemScore(i):'砍树获取'}</div></div></button>`).join('')}</div><div id="detail" class="help" style="margin-top:10px">点击装备查看属性或锁定。灵树场景始终使用伐树斧；冒险与试穿显示实穿武器。</div>`}else if(modal==='bag'){renderBag23();return;}else if(modal==='record'){let p=prob();html=`${gallery()}<div class="summary">累计挥砍 ${fmt(state.chops)} 次 · 分解 ${fmt(state.broken)} 件 · 灵树升级 ${state.upgrades} 次<br>最高掉落：<span class="q${state.bestQ}">${state.chops?Q[state.bestQ]:'暂无'}</span></div><h3 style="font-size:14px">当前掉落 · ${REALMS[state.realm]}</h3>${Q.map((q,i)=>`<div class="line"><span class="q${i}">${q}</span><span>${p[i].toFixed(2)}%</span><span>已得 ${state.qCounts[i]} 件</span></div>`).join('')}<p class="help">极品及以上保底：${state.rarePity}/50 次未出。连续 49 件未出极品及以上时，第 50 件至少为极品。表中为本境界基础概率。</p><p class="help">本次开放凡人冒险与首次炼气突破，后续大境挑战待开放。大境界突破时道袍、伐树斧、灵树和装备池一同变化。旧装备可保留。</p>`}else{html=`<div class="line"><span>普通掉落直接入袋</span><input type="checkbox" aria-label="普通掉落直接入袋" data-setting="skipCompare" ${state.settings.skipCompare?'checked':''}></div><p class="help">默认逐件对比。开启自动装备或分解后优先执行，再按入袋设置处理。珍品及以上始终手动选择。</p><div class="line"><span>自动装备战力更高的装备</span><input aria-label="自动装备" class="switch" data-setting="autoEquip" type="checkbox" ${state.settings.autoEquip?'checked':''}></div><div class="line"><span>自动分解低战力装备</span><select data-setting="autoBreak" aria-label="自动分解">${[-1,0,1,2,3].map(i=>`<option value="${i}" ${state.settings.autoBreak===i?'selected':''}>${i<0?'关闭':Q[i]+'及以下'}</option>`).join('')}</select></div><div class="line"><span>像素音效</span><input aria-label="音效" class="switch" data-setting="sound" type="checkbox" ${state.settings.sound?'checked':''}></div><div class="line"><span>减少动态粒子</span><input aria-label="减少动态粒子" class="switch" data-setting="reduced" type="checkbox" ${state.settings.reduced?'checked':''}></div><p class="help">一斧登仙 · V0.2.4 百兵入画<br>自动分解只处理未锁定且不提升战力的装备。数据保存在当前浏览器，清除浏览器数据会丢失存档。${storageError?'当前浏览器无法写入本地存档。':''}</p><div class="line"><button class="smallbtn" id="export">导出存档</button><button class="smallbtn" id="import">导入存档</button><input type="file" id="importFile" accept="application/json,.json" hidden></div><div class="line"><button class="choice20" data-new21>重新修炼</button>${past21?'<button class="smallbtn" data-prev21>恢复上一世</button>':''}</div>`}$('sheetBody').innerHTML=html}
 const HERO_ART = "assets/v022/hero.webp";
 const canvas = $('scene');
 const ctx = canvas.getContext('2d');
@@ -2450,6 +2487,120 @@ function adorn21(g,k){
   stamp21(g,ring,rx,ry,12,11)
  }
 }
+
+/* All handheld weapons are painted on a small pixel canvas, then enlarged
+   without interpolation at the same scale as the character sprite. */
+const weapons24=new Map();
+const palette24=[
+ ['#302322','#654330','#a16c40','#ce9b5c','#f2cd92','#524e52','#858388','#b8b6ae','#e1dcd0'],
+ ['#26302e','#4c5142','#897047','#c5a36a','#f5dc9a','#425c58','#7b9e98','#b8d1c4','#e7f1d8'],
+ ['#18363b','#34534a','#5c8b65','#9bbd79','#dbeab0','#285b71','#579aaa','#9dd1d4','#e0ffff'],
+ ['#3a2924','#725035','#b47738','#e4ae52','#fff0a6','#78513a','#c89348','#e7c36d','#fff5c2'],
+ ['#33253e','#5b3c63','#946d97','#c29ac4','#f0d9ef','#53416b','#866cb1','#c2afe4','#f8ecff']
+];
+function kindWeapon24(name){
+ if(/斧/.test(name))return 'axe';if(/弓/.test(name))return 'bow';if(/竹叉|叉/.test(name))return 'fork';
+ if(/剑/.test(name))return 'sword';if(/刀|镰/.test(name))return 'blade';if(/锤|印/.test(name))return 'hammer';
+ if(/枪|戟|矛/.test(name))return 'spear';if(/棒/.test(name))return 'club';if(/棍|杖/.test(name))return 'staff';
+ if(/笛/.test(name))return 'flute';if(/笔/.test(name))return 'brush';if(/扇/.test(name))return 'fan';
+ if(/伞/.test(name))return 'umbrella';if(/琴/.test(name))return 'qin';if(/葫芦/.test(name))return 'gourd';
+ if(/轮|珠/.test(name))return 'ring';return 'sword'
+}
+function weaponRaster24(name,t,k,drawn=false,working=false){
+ t=Math.max(0,Math.min(4,t|0));const type=working?'axe':kindWeapon24(name);
+ const key=[name,t,k,drawn,working].join('|');if(weapons24.has(key))return weapons24.get(key);
+ const g=surface20(112),can=g.canvas;const [D,S,W,L,H,M,A,B,C]=palette24[t];
+ g.translate(56,56);const long=['staff','fork','spear','umbrella'].includes(type);
+ let tilt=type==='bow'?[.22,.4,0,0,0][k]:type==='axe'?[-.60,-.84,-1.88,-.28,.13][k]:[long?-1.22:['sword','blade'].includes(type)?.30:-.30,-.76,-1.99,-.16,-.10][k];g.rotate(tilt);
+ const poly=(p,col)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=col;g.fill()};
+ const path=(p,col,w=1)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.lineWidth=w;g.strokeStyle=col;g.lineCap='butt';g.lineJoin='miter';g.stroke()};
+ const dot=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+ const shaft=(a,b,width=4)=>{
+  poly([[a-1,-width/2],[a,-width/2-1],[b,-width/2-1],[b+1,width/2],[a,width/2+1]],D);
+  dot(a,-width/2,b-a,width,S);dot(a,-width/2,b-a,2,W);dot(a+1,-width/2,b-a-2,1,L);
+  for(let x=a+4;x<b-2;x+=7){dot(x,0,3,1,S);dot(x+2,-1,2,1,H)}
+  for(let x=-5;x<6;x+=3){dot(x,-width/2,1,width,S);dot(x+1,-width/2,1,1,H)}
+ };
+ const metal=(p,inside,edge)=>{poly(p,D);poly(inside,M);path(edge,A,2);path(edge.map(([x,y])=>[x,y-1]),B,1)};
+ if(type==='bow'){
+  const limb=[[-6,-24],[-1,-20],[3,-14],[2,-5],[0,0],[2,5],[3,14],[-1,20],[-6,24]];
+  path(limb,D,5);path(limb,W,3);path(limb,L,1);
+  for(const y of [-18,-11,11,18])dot(0,y,2,2,S);
+  path([[-6,-24],[drawn?-36:-10,0],[-6,24]],D,2);path([[-6,-24],[drawn?-36:-10,0],[-6,24]],H,1);
+  dot(-2,-3,4,6,S);dot(-2,-2,1,4,L);
+  if(drawn){path([[-36,0],[18,0]],D,3);path([[-36,-1],[18,-1]],L,1);poly([[16,-3],[21,0],[16,3]],C);dot(-34,-2,3,2,B)}
+ }else if(type==='axe'){
+  shaft(-13,23,4);
+  metal([[17,-6],[24,-6],[27,-3],[26,3],[30,8],[33,11],[31,14],[26,16],[19,15],[15,12],[17,7],[20,3],[17,2]],[[18,-4],[24,-4],[25,-2],[24,4],[28,8],[31,11],[29,13],[25,14],[19,13],[17,11],[20,5],[21,2],[18,1]],[[18,11],[20,13],[25,14],[29,13],[31,11]]);
+  dot(18,-2,7,4,S);dot(19,-2,2,4,L);dot(22,6,4,2,A);dot(25,9,2,1,C);
+  if(!t){dot(20,7,2,2,'#8b5138');dot(25,12,2,1,'#ae7950')}else{dot(22,6,2,2,H);dot(25,8,2,1,C)}
+ }else if(type==='sword'||type==='blade'||type==='spear'){
+  const spear=type==='spear';shaft(spear?-31:-12,spear?24:8,spear?3:4);
+  if(type==='blade'){
+   metal([[5,-4],[18,-5],[28,-3],[34,2],[36,8],[32,15],[27,18],[29,11],[26,6],[18,3],[5,3]],[[6,-2],[18,-3],[27,-1],[32,3],[33,8],[30,13],[29,10],[27,5],[18,1],[6,1]],[[9,2],[19,3],[27,6],[31,11],[30,14]]);
+  }else if(spear){
+   metal([[23,-4],[32,-5],[42,0],[32,5],[23,4]],[[24,-2],[32,-3],[39,0],[32,3],[24,2]],[[25,3],[32,3],[39,0]]);
+   dot(19,-4,3,8,S);dot(20,-5,2,10,L);
+  }else{
+   metal([[5,-5],[27,-5],[36,-3],[40,0],[35,4],[27,5],[5,5]],[[6,-3],[27,-3],[35,-2],[38,0],[34,2],[27,3],[6,3]],[[7,3],[27,3],[35,2],[38,0]]);
+   path([[7,-2],[27,-2],[36,0]],C,1);
+   if(!t){dot(13,0,3,2,'#9b593f');dot(21,-2,2,2,'#ad6845');dot(30,1,2,1,'#734b35')}
+   else{dot(14,-1,2,2,H);dot(20,-1,3,1,B)}
+  }
+  if(!spear){dot(4,-7,4,14,D);dot(5,-6,2,12,L);dot(6,-4,1,8,H);dot(-12,-3,3,6,D);dot(-11,-2,1,4,L)}
+ }else if(type==='fork'){
+  shaft(-29,30,4);
+  for(const x of [-23,-12,12,23]){dot(x,-3,2,6,D);dot(x,-2,1,4,H)}
+  poly([[27,-3],[34,-9],[43,-12],[39,-7],[35,-2],[44,-3],[47,0],[44,3],[35,2],[39,7],[43,12],[34,9],[27,3]],D);
+  poly([[28,-1],[34,-7],[40,-10],[36,-5],[32,0],[44,-1],[45,0],[44,1],[32,1],[36,5],[40,10],[34,7],[28,2]],W);
+  path([[29,-2],[35,-7],[40,-10]],H,1);path([[33,0],[43,0]],L,1);path([[33,3],[36,6],[40,10]],L,1);dot(28,-3,2,6,S)
+ }else if(type==='hammer'){
+  shaft(-15,20,4);
+  poly([[13,-10],[28,-11],[34,-7],[34,7],[29,11],[13,10],[10,5],[10,-5]],D);
+  poly([[14,-8],[27,-9],[32,-6],[32,6],[28,9],[14,8],[12,4],[12,-4]],M);
+  poly([[14,-8],[27,-9],[31,-5],[14,-3]],A);dot(15,-7,6,1,B);dot(24,-5,3,2,B);dot(28,3,2,2,S);dot(13,4,3,2,A);
+  for(const x of [19,24]){dot(x,-10,2,20,S);dot(x,-9,1,17,L)}
+ }else if(type==='staff'||type==='club'||type==='flute'||type==='brush'){
+  shaft(type==='staff'?-30:type==='flute'?-15:-12,type==='staff'?37:28,type==='staff'?4:5);
+  if(type==='club'){poly([[7,-3],[22,-6],[32,-5],[35,-2],[35,4],[30,6],[20,6],[7,3]],D);poly([[9,-2],[22,-4],[32,-3],[33,2],[30,4],[20,4],[9,2]],W);path([[12,-1],[22,-3],[30,-2]],L,1);dot(24,1,4,1,S)}
+  if(type==='staff'){for(const x of [-25,29]){dot(x,-3,4,6,D);dot(x+1,-2,2,4,B)}}
+  if(type==='flute'){for(let x=9;x<26;x+=4)dot(x,-1,2,2,D);dot(25,-3,2,6,B)}
+  if(type==='brush'){dot(23,-3,4,6,B);poly([[27,-4],[34,-3],[41,0],[34,3],[27,4]],D);poly([[28,-2],[34,-2],[38,0],[34,2],[28,2]],C);dot(33,0,3,1,A)}
+ }else{
+  shaft(-9,15,4);
+  if(type==='fan'||type==='umbrella'){
+   const umbrella=type==='umbrella',x=umbrella?27:17,sz=umbrella?22:16;
+   poly([[x-8,0],[x+2,-sz],[x+13,-sz+2],[x+21,-sz/2],[x+24,0],[x+21,sz/2],[x+13,sz-2],[x+2,sz],[x-8,0]],D);
+   poly([[x-6,0],[x+3,-sz+2],[x+13,-sz+4],[x+19,-sz/2],[x+22,0],[x+19,sz/2],[x+13,sz-4],[x+3,sz-2]],B);
+   for(const y of [-sz+4,-sz/2,0,sz/2,sz-4])path([[x-6,0],[x+14+Math.round(7*(1-Math.abs(y)/sz)),y]],M,1);
+   path([[x+3,-sz+2],[x+13,-sz+4],[x+19,-sz/2],[x+22,0]],C,1);dot(x+6,-4,2,2,H);dot(x+11,3,3,2,A)
+  }else if(type==='qin'){
+   poly([[5,-8],[11,-10],[33,-9],[38,-5],[38,5],[33,9],[11,10],[5,7]],D);poly([[7,-6],[12,-8],[33,-7],[36,-4],[36,4],[33,7],[12,8],[7,5]],W);
+   dot(10,-5,24,1,L);for(let y=-3;y<=4;y+=2)path([[9,y],[33,y]],H,1);dot(12,-6,2,12,S);dot(30,-6,2,12,B)
+  }else if(type==='gourd'){
+   poly([[17,-9],[23,-11],[29,-8],[29,-3],[34,0],[37,5],[36,11],[31,15],[23,15],[18,12],[16,6],[20,0],[16,-4]],D);
+   poly([[18,-7],[23,-9],[27,-7],[27,-2],[33,1],[35,6],[34,10],[30,13],[24,13],[20,11],[18,6],[22,0],[18,-4]],W);
+   dot(20,-8,4,2,H);dot(20,3,2,6,L);dot(23,10,5,2,L);dot(24,-1,6,3,B);dot(26,-11,3,3,S)
+  }else{
+   const x=22;poly([[x-14,-8],[x-8,-14],[x+7,-14],[x+14,-8],[x+14,8],[x+7,14],[x-8,14],[x-14,8]],D);
+   poly([[x-12,-7],[x-7,-12],[x+6,-12],[x+12,-7],[x+12,7],[x+6,12],[x-7,12],[x-12,7]],B);
+   poly([[x-7,-4],[x-4,-7],[x+4,-7],[x+7,-4],[x+7,4],[x+4,7],[x-4,7],[x-7,4]],D);
+   path([[x-11,-6],[x-6,-11],[x+5,-11],[x+11,-6]],C,2);dot(x+8,3,3,3,H);dot(x-10,3,2,2,A)
+  }
+ }
+ // Remove antialiased fringe and quantize every remaining pixel to the shared palette.
+ const im=g.getImageData(0,0,112,112),d=im.data;
+ const cols=[D,S,W,L,H,M,A,B,C,'#8b5138','#ae7950','#9b593f','#ad6845','#734b35'].map(s=>[1,3,5].map(n=>parseInt(s.slice(n,n+2),16)));
+ for(let n=0;n<d.length;n+=4){if(d[n+3]<145){d[n+3]=0;continue}let best=cols[0],dist=Infinity;for(const p of cols){const z=(d[n]-p[0])**2+(d[n+1]-p[1])**2+(d[n+2]-p[2])**2;if(z<dist){dist=z;best=p}}d[n]=best[0];d[n+1]=best[1];d[n+2]=best[2];d[n+3]=255}
+ g.setTransform(1,0,0,1,0,0);g.putImageData(im,0,0);
+ if(weapons24.size>=120)weapons24.delete(weapons24.keys().next().value);weapons24.set(key,can);return can
+}
+function held24(g,k,px,py,item,working,progress){
+ const tier=working?stage21():item?.chapter??stage21(),name=working?'伐树斧':item?.name||'旧铁斧';
+ const bitmap=weaponRaster24(name,tier,k,kindWeapon24(name)==='bow'&&k===4&&progress<.5,working);
+ g.save();g.imageSmoothingEnabled=false;g.drawImage(bitmap,Math.round(px)-112,Math.round(py)-112,224,224);g.restore()
+}
+
 function doll(g,k,x,y,h,w=weapon21(),progress=0,working=false){
  const [,hat,coat,feet]=look20(),body=tailored21(k),item=piece21(0);
  g.save();g.translate(x,y);g.scale(h/146,h/146);g.translate(-82,-154);
@@ -2460,11 +2611,8 @@ function doll(g,k,x,y,h,w=weapon21(),progress=0,working=false){
  }
  g.drawImage(body,0,0);
  const [xs,ys]=grips21[k],px=xs[coat],py=ys[coat];
- if(working)axe22(g,k,px,py,stage21());
- else if(w===8&&item)higherTool21(g,item,k,px,py);
- else if(w===0)axe22(g,k,px,py,0);
- else if(w>=0)tool20(g,w,k,coat,progress);
- if((working||w>=0)&&k!==1)g.drawImage(body,px-6,py-6,12,12,px-6,py-6,12,12);
+ if(working||w>=0)held24(g,k,px,py,item,working,progress);
+ if(working||w>=0)g.drawImage(body,px-5,py-6,10,12,px-5,py-6,10,12);
  adorn21(g,k);
  g.restore()
 }
@@ -2730,7 +2878,7 @@ function choose20(s,f){
  if(!lv||state.bag.length>=MAXBAG)return;
  const i=freshGear(0,s,f,j+1,lv);i.a=Math.round(profile(0,s,f)[0]*MULT[j+1]*1.3**(lv-1));i.h=Math.round(profile(0,s,f)[1]*MULT[j+1]*1.3**(lv-1));i.d=Math.round(profile(0,s,f)[2]*MULT[j+1]*1.3**(lv-1));
  state.bag.push(i);r.chests[j]=0;box20=-1;save();render();play('up');showSheet('bag');
- const b=$('sheetBody').querySelector('[data-equip="'+i.id+'"]');if(b){const el=b.closest('.drop');el.style.background='#495736';el.parentElement.prepend(el)}
+ bagSelected23=i.id;showBagSelection24()
 }
 function trial20(){
  if(era()||state.cult<18||road().clear<30)return;
@@ -2821,19 +2969,23 @@ const bagGroups23={all:null,weapon:[0],armor:[1,2,5],jewel:[3,4],other:[6,7]};
 const bagLabels23=[['all','全部'],['weapon','武器'],['armor','防具'],['jewel','饰品'],['other','其他']];
 function bagItems23(){const group=bagGroups23[bagFilter23];return state.bag.filter(i=>!group||group.includes(i.s)).sort((a,b)=>bagSort23==='level'?b.lv-a.lv||b.q-a.q||b.id-a.id:bagSort23==='power'?delta(b)-delta(a)||b.q-a.q||b.id-a.id:bagSort23==='new'?b.id-a.id:b.q-a.q||delta(b)-delta(a)||b.id-a.id)}
 function bagEligible23(){return state.bag.filter(i=>!i.locked&&delta(i)<=0&&i.q<=Math.max(0,state.settings.autoBreak))}
-function bagDetail23(i){if(!i)return '<div class="bagdetail23">点击宝物格查看属性、对比、穿戴与分解。</div>';const old=state.gear[i.s];return '<div class="bagdetail23" style="--frame:'+COL[i.q]+'"><div class="drop">'+dropHTML(i,true)+'</div><div class="bagcompare23"><b>当前 '+SLOTS[i.s]+' · '+(old?old.name:'未装备')+'</b><br>'+(old?desc(old)+'<br>'+(affText(old)||'无特殊词条'):'此部位尚未穿戴装备')+'</div></div>'}
+function bagDetail23(i){if(!i)return '';const old=state.gear[i.s];return '<div class="bagdetail23" style="--frame:'+COL[i.q]+'"><div class="bagdetailhead24"><b>宝物详情</b><button data-bagclose24 aria-label="取消选中">×</button></div><div class="drop">'+dropHTML(i,true)+'</div><div class="bagcompare23"><b>当前 '+SLOTS[i.s]+' · '+(old?old.name:'未装备')+'</b><br>'+(old?desc(old)+'<br>'+(affText(old)||'无特殊词条'):'此部位尚未穿戴装备')+'</div></div>'}
 function bagPanel23(){
  const items=bagItems23();if(!items.some(i=>i.id===bagSelected23))bagSelected23=null;
  const count=state.bag.length,eligible=bagEligible23().length;
  const lock='<svg class="baglock23" viewBox="0 0 10 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h4v1h1v4h1v6H1V5h1V1h1zM4 2v3h2V2zM4 7v2h2V7z" fill-rule="evenodd"/></svg>';
  const cells=items.map(i=>'<button class="bagcell23" style="--frame:'+COL[i.q]+'" data-bagitem23="'+i.id+'" aria-label="'+Q[i.q]+' '+i.name+' '+i.lv+'级'+(i.locked?' 已锁定':'')+'" aria-pressed="'+(i.id===bagSelected23)+'"><span class="iconbox">'+icon(i)+'</span>'+(delta(i)>0?'<span class="bagmark23">▲</span>':'')+(i.locked?lock:'')+(lastItem?.id===i.id?'<span class="bagnew23">新</span>':'')+'<span class="baglevel23">Lv.'+i.lv+'</span></button>').join('');
- const blankCount=bagFilter23==='all'?Math.max(0,MAXBAG-items.length):Math.max(0,Math.ceil(Math.max(5,items.length)/5)*5-items.length);
- return '<div class="bag23"><div class="bagtop23"><span>储物空间 <b>'+count+' / '+MAXBAG+'</b></span><span>'+(count>=MAXBAG?'已满':MAXBAG-count+' 格空闲')+'</span></div><div class="bagmeter23 '+(count>=MAXBAG*.85?'full23':'')+'" aria-hidden="true"><span style="width:'+count/MAXBAG*100+'%"></span></div><div class="bagfilters23">'+bagLabels23.map(([key,label])=>'<button data-bagfilter23="'+key+'" aria-pressed="'+(bagFilter23===key)+'">'+label+'</button>').join('')+'</div><div class="bagtools23"><select id="bagsort23" aria-label="背包排序">'+[['quality','品质优先'],['level','等级优先'],['power','战力提升'],['new','最近获得']].map(([key,label])=>'<option value="'+key+'" '+(bagSort23===key?'selected':'')+'>'+label+'</option>').join('')+'</select><button class="bagtool23" data-bagorganize23>整理</button><button class="bagtool23" data-zoom21>实穿</button></div><div class="baggrid23" id="baggrid23" aria-label="储物格">'+cells+'<span class="bagcell23 empty23" aria-hidden="true"></span>'.repeat(blankCount)+'</div>'+(items.length?'':'<p class="baghint23">'+(bagFilter23==='all'?'储物袋空空如也，去砍树吧。':'该分类暂无装备。')+'</p>')+'<div id="bagdetails23">'+bagDetail23(items.find(i=>i.id===bagSelected23))+'</div><button class="bagtool23" data-bagbatch23 '+(eligible?'':'disabled')+'>分解低阶劣装 · '+eligible+' 件</button><p class="baghint23">仅分解未锁定、无战力提升且符合自动分解品质上限的装备（关闭时仅凡品）。满包时可整理后继续选择。</p></div>'
+ const blankCount=bagFilter23==='all'?Math.max(0,MAXBAG-items.length):Math.max(0,Math.ceil(Math.max(6,items.length)/6)*6-items.length);
+ return '<div class="bag23"><div class="bagtop23"><span>储物空间 <b>'+count+' / '+MAXBAG+'</b></span><span>'+(count>=MAXBAG?'已满':MAXBAG-count+' 格空闲')+'</span></div><div class="bagmeter23 '+(count>=MAXBAG*.85?'full23':'')+'" aria-hidden="true"><span style="width:'+count/MAXBAG*100+'%"></span></div><div class="bagfilters23">'+bagLabels23.map(([key,label])=>'<button data-bagfilter23="'+key+'" aria-pressed="'+(bagFilter23===key)+'">'+label+'</button>').join('')+'</div><div class="bagtools23"><select id="bagsort23" aria-label="背包排序">'+[['quality','品质优先'],['level','等级优先'],['power','战力提升'],['new','最近获得']].map(([key,label])=>'<option value="'+key+'" '+(bagSort23===key?'selected':'')+'>'+label+'</option>').join('')+'</select><button class="bagtool23" data-bagorganize23>整理</button><button class="bagtool23" data-zoom21>实穿</button></div><div class="baggrid23" id="baggrid23" aria-label="储物格">'+cells+'<button class="bagcell23 empty23" data-bagempty24 aria-label="空储物格"></button>'.repeat(blankCount)+'</div>'+(items.length?'':'<div class="bagemptyhint24">'+(bagFilter23==='all'?'储物袋空空如也':'该分类暂无装备')+'</div>')+'<div id="bagdetails23">'+bagDetail23(items.find(i=>i.id===bagSelected23))+'</div><div class="bagfooter24"><button class="bagtool23" data-bagbatch23 '+(eligible?'':'disabled')+'>分解低阶劣装 · '+eligible+' 件</button><p class="baghint23">仅分解未锁定、无战力提升且符合自动分解品质上限的装备（关闭时仅凡品）。满包时可整理后继续选择。</p></div></div>'
 }
-function renderBag23(){const pos=$('baggrid23')?.scrollTop||0;$('sheetBody').innerHTML=bagPanel23();$('baggrid23').scrollTop=pos}
+function sizeBag24(){const grid=$('baggrid23');if(!grid||modal!=='bag')return;const cell=Math.max(25,Math.floor(Math.min((grid.clientWidth-6-15)/6,(grid.clientHeight-6-27)/10,72)));grid.style.setProperty('--bagcell24',cell+'px')}
+function showBagSelection24(){const grid=$('baggrid23'),i=state.bag.find(x=>x.id===bagSelected23);if(!grid)return;grid.querySelectorAll('[data-bagitem23]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.bagitem23===bagSelected23)));const detail=$('bagdetails23');detail.innerHTML=bagDetail23(i);const idx=bagItems23().findIndex(x=>x.id===bagSelected23);detail.classList.toggle('top24',idx>=30)}
+function renderBag23(){$('sheetBody').innerHTML=bagPanel23();sizeBag24();showBagSelection24();requestAnimationFrame(sizeBag24)}
+window.addEventListener('resize',sizeBag24);window.visualViewport?.addEventListener('resize',sizeBag24);
 $('sheetBody').addEventListener('click',e=>{if(modal!=='bag')return;const btn=e.target.closest('button');if(!btn||btn.disabled)return;const d=btn.dataset;
  if('bagfilter23'in d){bagFilter23=d.bagfilter23;bagSelected23=null;renderBag23();$('baggrid23').scrollTop=0}
- if('bagitem23'in d){const i=state.bag.find(x=>x.id===+d.bagitem23);if(!i)return;bagSelected23=i.id;$('baggrid23').querySelectorAll('[data-bagitem23]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.bagitem23===i.id)));$('bagdetails23').innerHTML=bagDetail23(i);$('bagdetails23').scrollIntoView({block:'nearest'})}
+ if('bagitem23'in d){const i=state.bag.find(x=>x.id===+d.bagitem23);if(!i)return;bagSelected23=bagSelected23===i.id?null:i.id;showBagSelection24()}
+ if('bagempty24'in d||'bagclose24'in d){bagSelected23=null;showBagSelection24()}
  if('bagorganize23'in d){bagSort23='quality';bagFilter23='all';renderBag23();$('baggrid23').scrollTop=0;toast('已按品质整理')}
  if('bagbatch23'in d){const n=bagEligible23().length;if(n&&confirm('确认分解 '+n+' 件未锁定、无战力提升的低阶装备？'))batch()}
 });
