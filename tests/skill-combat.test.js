@@ -78,4 +78,21 @@ let clean=run(api.encounter(slow,17,1,boss,600,()=>0,cfg('spring',3)),q=>q.statu
 ok(clean.events.some(e=>e.label==='回春诀'&&e.sub==='解除眩晕'),'mastered heal can cleanse stun');
 clean=run(api.encounter(slow,17,1,boss,600,()=>0,cfg('spring',2)),q=>'normal');
 ok(clean.events.some(e=>e.hero&&e.label==='眩晕'),'non-mastered heal cannot cleanse');
+
+const oldGear=(id,name,chapter=0)=>({id,s:7,name,chapter,lv:3,q:2,form:0,a:6,h:12,d:3,aff:[],locked:true});
+const worn=oldGear(1,'旧拳谱'),dupe=oldGear(2,'旧拳谱'),book=oldGear(3,'竹简'),high=oldGear(4,'引气诀',1),pending=oldGear(5,'采药图');
+const physical={id:6,s:0,name:'旧铁斧',chapter:0,lv:1,q:0,form:0,a:9,h:1,d:0,aff:[],locked:false};
+const oldSave={v:1,realm:0,gear:[physical,null,null,null,null,null,null,worn],bag:[dupe,book,high],pending:[pending],stones:100,uid:6,road:{clear:8}};
+const migrated=api.migrate(oldSave);
+equal(migrated.gear[0],physical,'physical gear unchanged');
+equal(migrated.gear[7],null,'retired slot cleared');
+equal(migrated.bag,[]);equal(migrated.pending,[]);
+equal(migrated.gongfa.archive,[worn,dupe,book,high,pending],'preserve all retired originals');
+equal(Object.keys(migrated.gongfa.owned).sort(),['breath','fist','spring']);
+equal(migrated.gongfa.active,['fist'],'worn manual becomes equipped skill');
+equal(migrated.stones,100);equal(migrated.road,oldSave.road);
+equal(api.migrate(migrated),migrated,'idempotent');
+equal(oldSave.gear[7],worn,'original object untouched');
+const newSave=api.migrate({realm:0,gear:Array(8).fill(null),bag:[],pending:[]});
+equal(Object.keys(newSave.gongfa.owned),[],'new saves not granted unearned skills');
 console.log('PASS: '+checks+' assertions; 1080 legacy seeded encounters; all 24 skill stages');
