@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#887463"><title>一斧登仙 · P1b 武学六册</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#887463"><title>一斧登仙 · P1c 丹青武录</title><style>
 :root{--gold:#ffda87;--ink:#ffe9bc;--muted:#bcd2c4;--green:#bceda8;--shadow:#0e302a;--edge:#52776a;--panel:#234b42;--panel2:#345d4c;--bg:#12382f;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:#0d2929;color:var(--ink);font:14px/1.3 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;overscroll-behavior:none}
@@ -982,6 +982,21 @@ body{background:#422f26}
 #garden .mini-slot .manualIcon34{max-width:100%;max-height:100%}
 @media(max-height:700px){#sheetBody .manual34{gap:5px}#sheetBody .manualSpread34{min-height:132px}#sheetBody .manualLeaf34 .manualIcon34{max-height:87px}#sheetBody .manualText34{padding:7px 5px}#sheetBody .manualText34 h3{font-size:20px}#sheetBody .manualStages34 button{min-height:33px}#sheetBody #skillDemo34{max-height:24dvh}#sheetBody .manualActions34 button{min-height:35px}}
 @media(max-width:350px){#sheetBody .manualText34 p{font-size:11px}#sheetBody .manualText34 h3{font-size:19px}}
+
+/* P1c shares the actual game parchment, wood frame and type palette. */
+#overlay.skillopen34 .sheet{background:var(--grain30);border-color:#9b6d42}
+#sheetBody .manualSpread34{border:10px solid transparent;border-image:var(--frame31) 12 fill stretch;background:var(--grain30);padding:2px;box-shadow:none}
+#sheetBody .manualLeaf34{background:var(--grain30);border-right:1px solid #aa8654;box-shadow:inset -4px 0 0 #9d744128}
+#sheetBody .manualLeaf34 .manualIcon34{width:min(100%,114px);max-height:114px;object-fit:contain;filter:none}
+#sheetBody .manualText34{background:var(--grain30);box-shadow:inset 4px 0 0 #a4814222}
+#sheetBody .manualText34 h3{color:#754a28;font-family:inherit;letter-spacing:.08em;font-size:21px}
+#sheetBody .manualNav34 button,#sheetBody .manualActions34 button{border-color:#9b6d42;border-radius:5px;box-shadow:inset 0 1px #f8dda18a,0 2px #7f552f}
+#sheetBody .manualStages34 button{border-color:#bb985f;box-shadow:inset 0 1px #ffedca}
+#sheetBody .manualEquipped34 img{width:24px;height:24px;object-fit:contain}
+#sheetBody .manualScene34{border:8px solid transparent;border-image:var(--frame31) 12 fill stretch;box-shadow:none;background:var(--grain30)}
+#sheetBody .manualStamp34{transform:none}
+.manualIcon34{image-rendering:pixelated;object-fit:contain}
+@media(max-height:700px){#sheetBody .manualLeaf34 .manualIcon34{max-height:87px}#sheetBody .manualSpread34{min-height:122px}}
 </style></head><body>
 <main class="garden" id="garden">
   <section class="vista" id="sceneWrap">
@@ -1070,7 +1085,7 @@ body{background:#422f26}
     <div id="sheetBody"></div>
   </section>
 </div>
-<div id="review" role="dialog" aria-modal="true" aria-label="掉落装备对比" hidden></div><script src="skill-combat.js?v=p1-20261215"></script><script>
+<div id="review" role="dialog" aria-modal="true" aria-label="掉落装备对比" hidden></div><script src="skill-combat.js?v=p1-20261215"></script><script src="skill-sprites-p1c.js?v=d82ba7a"></script><script>
 'use strict';const $=id=>document.getElementById(id),KEY='yfdx_v01_save_2',Q=['凡品','良品','上品','极品','珍品','天品','仙品'],COL=['#b9c2b6','#a0d989','#80c3f6','#d8a4fa','#ffc46d','#ff8887','#fff6af'],SLOTS=['武器','头饰','衣装','饰品','戒指','灵靴','法宝','功法'],NAMES=['剑','冠','袍','佩','戒','靴','印','诀'],PREFIX=['青木','流云','玄霜','紫霄','焚天','太虚','混沌'],STATS=['攻击','生命','防御','暴击','灵石收益','修为收益','吸血','闪避','连击','反击','击晕'],BASE=[50,28,14,6,1.7,.29,.01],MULT=[1,1.32,1.75,2.45,3.5,5.2,8],MAXBAG=60;let state,combo=0,lastChop=0,energy=0,frenzyUntil=0,weakUntil=0,weakX=650,weakY=414,lastItem=null,modal='',toastTimer=0,soundCtx=null,storageError=false;
 // Save both journeys in a single localStorage operation. Export only the active one.
 let past21=null,world21='',switching21=false,stale21=false;
@@ -3253,7 +3268,7 @@ function refresh20(){
 function begin20(){
  if(!active20||run||award||modal||level20>road().clear+1)return;
  warmAudio();time20=0;last20=performance.now();
- const p=heroStats();run={p,hp:p.h,index:0,kit:skillKit33()};loadWave()
+ const p=heroStats(),kit=skillKit33();for(const id of [...kit.active,...kit.passive])warmSkillFrames35(id,kit.owned[id]);run={p,hp:p.h,index:0,kit};loadWave()
 }
 
 function hideSkillChoice33(){$('skillChoice20').hidden=true;$('skillChoice20').innerHTML=''}
@@ -3368,7 +3383,7 @@ function field20(){
  }
  if(e&&z>=.5){
   let tx=e.hero?ex:hx,ty=y-(e.hero?size*.81:h)-9-(z-.5)*86;
-  if(hit&&!calm){
+  if(hit&&!calm&&!spellArt){
    g.save();g.translate(e.hero?end:hx+45,y-h*.46);g.fillStyle='#fff49a';g.globalAlpha=unit((.86-z)*3);
    for(let j=0;j<10;j++){g.rotate(.628);g.fillRect(9+(z-.5)*170,0,24,5)}g.restore()
   }
@@ -3599,12 +3614,47 @@ const artSkill34={
  iron:{cloth:'#95764c',shade:'#57452c',light:'#c0a26b',ink:'#fff0b5',name:'铁布衫',school:'外功 · 护体',motto:'筋骨如铜，百击不侵。',finish:'铜纹护身',motif:'M25 20H39V23H44V28H47V35H43V40H39V44H33V47H30V44H25V40H21V35H18V28H21V23H25ZM26 25H23V34H27V39H31V42H34V39H38V34H42V25H38V23H26ZM30 28H36V35H33V38H30Z'},
  step:{cloth:'#7c658a',shade:'#4b3c59',light:'#b29eb7',ink:'#efe0eb',name:'游身步',school:'身法 · 借势',motto:'身若流云，避实击虚。',finish:'折影反击',motif:'M37 17H43V21H46V25H42V29H36V25H33V21H37ZM28 30H34V33H37V37H32V41H28V44H22V40H25V36H28ZM18 20H29V23H18ZM15 26H25V29H15ZM36 33H49V36H36ZM31 45H43V48H31Z'}
 };
-function skillIcon34(id,rank=0){
- const a=artSkill34[id];if(!a)return '<span class="empty21">＋</span>';
- let weave='';for(let y=12;y<51;y+=4)for(let x=18+(y%8?0:2);x<49;x+=4)weave+='<rect x="'+x+'" y="'+y+'" width="2" height="1" fill="'+a.light+'" opacity=".23"/>';
- const stars=rank>0?Array.from({length:rank},(_,i)=>'<path fill="'+a.ink+'" d="M'+(25+i*8)+' 51h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/>').join(''):'';
- return '<svg class="manualIcon34" viewBox="0 0 64 64" shape-rendering="crispEdges" aria-hidden="true"><path fill="#3f30283a" d="M12 56H55V59H12Z"/><path fill="#3a2a22" d="M12 6H48V8H53V12H56V52H53V57H12V54H8V10H12Z"/><path fill="#e6c997" d="M12 50H53V54H50V55H13V53H10V51H12Z"/><path fill="#a58153" d="M13 52H51V53H13Z"/><path fill="'+a.shade+'" d="M12 8H49V10H53V49H50V51H12V49H10V11H12Z"/><path fill="'+a.cloth+'" d="M15 10H48V12H51V47H48V49H15Z"/>'+weave+'<path fill="'+a.light+'" d="M16 11H47V12H16ZM50 13H51V46H50ZM16 47H48V48H16Z"/><path fill="#29261c" opacity=".6" d="M13 11H16V48H13Z"/><path fill="#d7bd82" d="M12 16H16V18H12ZM12 29H16V31H12ZM12 42H16V44H12Z"/><path fill="'+a.light+'" d="M20 15H46V17H20ZM18 17H20V44H18ZM46 17H48V44H46ZM20 44H46V46H20Z"/><path fill="'+a.shade+'" d="'+a.motif+'" transform="translate(1 1)" fill-rule="evenodd"/><path fill="'+a.ink+'" d="'+a.motif+'" fill-rule="evenodd"/><path fill="#ead29e" d="M17 12H20V15H17ZM47 12H50V15H47ZM17 45H20V48H17ZM47 45H50V48H47Z"/>'+stars+'</svg>'
+
+/* P1c raster art: offline baked indexed frames, decoded lazily and cached.
+   No procedural particle or ring rendering at gameplay frame rate. */
+const skillRaster35=window.YFDXSkillSprites;
+const skillBookCache35=new Map(),skillFrameCache35=new Map();
+function unpackSkillRaster35(rle,palette,size){
+ const bytes=atob(rle),can=document.createElement('canvas');can.width=can.height=size;
+ const g=can.getContext('2d'),im=g.createImageData(size,size);let k=0;
+ for(let i=0;i<bytes.length;i+=2){
+  const n=bytes.charCodeAt(i),v=bytes.charCodeAt(i+1),c=palette[v];
+  if(!c||!n||k+n>size*size)throw Error('invalid sprite run');
+  for(let j=0;j<n;j++,k++){const off=k*4;im.data[off]=c[0];im.data[off+1]=c[1];im.data[off+2]=c[2];im.data[off+3]=c[3]}
+ }
+ if(k!==size*size)throw Error('sprite length mismatch');
+ g.putImageData(im,0,0);return can
 }
+function skillIcon34(id,rank=0){
+ const rec=skillRaster35?.books[id];if(!rec)return '<span class="empty21">＋</span>';
+ const key=id+':'+rank;
+ if(!skillBookCache35.has(key)){
+  const can=unpackSkillRaster35(rec.rle,rec.palette,skillRaster35.bookSize),g=can.getContext('2d');
+  if(rank>0){g.fillStyle='#473121';g.fillRect(31,85,rank*8+3,6);for(let i=0;i<rank;i++){g.fillStyle='#d9a95b';g.fillRect(33+i*8,86,5,4);g.fillStyle='#fff2b4';g.fillRect(34+i*8,86,2,1)}}
+  skillBookCache35.set(key,can.toDataURL('image/png'))
+ }
+ return '<img class="manualIcon34" src="'+skillBookCache35.get(key)+'" alt="" draggable="false" width="96" height="96">'
+}
+function skillFrame35(id,rank,index){
+ const entry=skillRaster35.effects[id],frames=entry.sets[rank],k=Math.min(frames.length-1,Math.max(0,index)),key=id+':'+rank+':'+k;
+ if(!skillFrameCache35.has(key)){
+   const can=unpackSkillRaster35(frames[k],entry.palette,skillRaster35.fxSize);skillFrameCache35.set(key,can);
+   // 312 frames exist in the asset; only a few current skills are decoded.
+   // Bound RGBA Canvas memory to roughly 5 MiB, not all 26 MiB.
+   if(skillFrameCache35.size>60)skillFrameCache35.delete(skillFrameCache35.keys().next().value)
+ }
+ return skillFrameCache35.get(key)
+}
+function warmSkillFrames35(id,rank){
+ const frames=skillRaster35?.effects[id]?.sets[rank];if(!frames)return;
+ for(let i=0;i<frames.length;i++)skillFrame35(id,rank,i)
+}
+
 function skillEvent34(e,kit){
  if(!e||!kit)return null;
  const label=e.label||'',sub=e.sub||'';
@@ -3620,69 +3670,37 @@ function skillEvent34(e,kit){
  return id?{id,rank:kit.owned[id]||0}:null
 }
 const skillDuration34=(id,rank)=>id==='iron'||id==='step'?(rank===3?1040:770):rank===3?1420:960+rank*90;
+
 function skillMotion34(id,z,hx,ex,h,calm){
  if(calm)return {pose:0,dx:0,dy:0,weapon:null,zoom:1};
- const wind=Math.sin(Math.PI*Math.min(1,z/.48)),dash=Math.sin(Math.PI*Math.max(0,Math.min(1,(z-.22)/.65))),end=z>.88;
- if(id==='fist')return {pose:end?0:z<.18?1:z<.47?2:3,dx:dash*(ex-hx)*.56-16*wind,dy:-9*dash,weapon:-1,zoom:1+.13*wind};
- if(id==='break')return {pose:end?0:z<.34?2:3,dx:dash*(ex-hx)*.49,dy:-22*dash,weapon:null,zoom:1+.11*wind};
- if(id==='spring')return {pose:z>.78?0:z<.4?1:0,dx:0,dy:-8*wind,weapon:-1,zoom:1+.12*wind};
- if(id==='breath')return {pose:end?0:z<.36?0:z<.51?2:3,dx:dash*(ex-hx)*.38,dy:-6*dash,weapon:null,zoom:1+.09*wind};
- if(id==='iron')return {pose:z<.24?1:0,dx:-7*dash,dy:0,weapon:-1,zoom:1+.07*wind};
- return {pose:end?0:z<.45?1:3,dx:-42*wind+dash*50,dy:-14*dash,weapon:-1,zoom:1+.06*wind}
+ const frame=Math.min(11,Math.max(0,Math.floor(z*12)));
+ const F={
+  fist: [[0,0,0],[1,-8,0],[2,-15,0],[2,-15,0],[2,-8,-3],[3,44,-7],[3,78,-5],[3,78,0],[3,56,0],[1,22,0],[0,0,0],[0,0,0]],
+  break:[[0,0,0],[1,-4,0],[2,-6,0],[2,-6,0],[2,12,-10],[3,49,-22],[3,74,-14],[3,60,0],[3,45,0],[1,18,0],[0,0,0],[0,0,0]],
+  spring:[[0,0,0],[1,0,-2],[2,0,-4],[2,0,-4],[2,0,-4],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]],
+  breath:[[0,0,0],[0,0,0],[1,-4,0],[2,-5,0],[2,-2,0],[3,28,-5],[3,49,0],[3,49,0],[1,20,0],[0,0,0],[0,0,0],[0,0,0]],
+  iron:[[0,0,0],[1,0,0],[2,0,0],[2,0,0],[0,0,0],[0,0,0],[0,-4,0],[0,-4,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]],
+  step:[[0,0,0],[1,-8,0],[1,-18,-4],[1,-32,-12],[1,-42,-12],[1,-35,-6],[3,15,-4],[3,34,0],[3,28,0],[1,10,0],[0,0,0],[0,0,0]]
+ };
+ const f=F[id][frame],scale=Math.min(1.5,Math.max(.8,h/145));
+ return {pose:f[0],dx:f[1]*scale,dy:f[2]*scale,weapon:id==='break'||id==='breath'?null:-1,zoom:frame>=2&&frame<=4?1.07:1}
 }
-/* Effects are drawn in scene coordinates, with a bounded number of particles.
-   The same renderer is used by the manual's demonstration and actual combat. */
+
+
 function skillFx34(g,id,rank,z,hx,hy,ex,ey,h,size,calm=false,stageW=640){
- if(!artSkill34[id])return;
- if(calm)z=.58;
- const a=artSkill34[id],p=1+rank*.13,full=rank===3,hit=z>=.5,fade=Math.max(0,Math.min(1,(1-z)*3)),u=Math.max(0,Math.min(1,(z-.44)/.56)),charge=Math.min(1,z/.46),py=hy-h*.46,ty=ey-size*.40;
- const pixel=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(Math.round(x/3)*3,Math.round(y/3)*3,Math.max(3,Math.round(w/3)*3),Math.max(3,Math.round(h/3)*3))};
- const ring=(x,y,rx,ry,col,width=3)=>{g.strokeStyle=col;g.lineWidth=width;g.beginPath();g.ellipse(x,y,Math.max(1,rx),Math.max(1,ry),0,0,Math.PI*2);g.stroke()};
- const shard=(x,y,angle,len,col,w=4)=>{g.save();g.translate(x,y);g.rotate(angle);pixel(0,-w/2,len,w,col);g.restore()};
- g.save();g.globalAlpha=fade;
- if(!calm&&z<.35){g.fillStyle='#30251a';g.globalAlpha=.13*Math.sin(z/.35*Math.PI);g.fillRect(0,0,stageW,Math.max(hy,ey)+50);g.globalAlpha=fade}
- if(!hit){
-  const rad=(36+24*(1-charge))*p;
-  for(let i=0;i<8;i++){const theta=i*Math.PI/4+z*4,x=hx+Math.cos(theta)*rad,y=py+Math.sin(theta)*rad*.63;pixel(x,y,5+p,5+p,a.ink)}
-  if(id==='spring'||id==='iron'||id==='breath')ring(hx,hy-9,30+charge*35*p,10+charge*10,a.light,3);
-  else{pixel(hx+h*.17,py-6,12+charge*15,10+charge*12,a.ink);ring(hx+h*.17,py,15+charge*12,13+charge*9,a.light,3)}
- }
- if(id==='fist'&&z>.34){
-  const x=hx+(ex-hx)*Math.min(1,Math.max(0,(z-.34)/.24)),y=py+(ty-py)*u;
-  g.save();g.translate(x,y);g.scale(p*(1+u*.15),p*(1+u*.15));g.fillStyle='#a3582b';g.beginPath();g.moveTo(-48,-17);g.lineTo(-13,-17);g.lineTo(-13,-26);g.lineTo(0,-26);g.lineTo(0,-31);g.lineTo(15,-31);g.lineTo(15,-24);g.lineTo(29,-24);g.lineTo(38,-10);g.lineTo(38,18);g.lineTo(24,26);g.lineTo(-5,26);g.lineTo(-5,17);g.lineTo(-48,17);g.closePath();g.fill();pixel(-36,-11,31,21,'#e99e4d');pixel(-9,-19,35,36,'#ffd480');pixel(4,-24,13,8,'#fff2b8');pixel(22,-10,9,23,'#ffed9d');g.restore();
-  if(hit){ring(ex,ty,16+u*83*p,13+u*47*p,'#ffdc8b',6);for(let i=0;i<(full?14:9);i++){let t=i*6.283/(full?14:9);shard(ex+Math.cos(t)*u*80*p,ty+Math.sin(t)*u*48*p,t,13+u*16,a.ink,5)}}
- }else if(id==='break'&&z>.33){
-  const x=ex-35,y=ty-12;g.save();g.translate(x,y);g.rotate(-.7);
-  for(let i=0;i<3;i++){const dx=(i-1)*14;g.fillStyle=['#637f9f','#b8d6dc','#fff3c7'][i];g.beginPath();g.moveTo(-78*p,15+dx);g.lineTo(37*p,-49*p+dx);g.lineTo(80*p,-32*p+dx);g.lineTo(31*p,6+dx);g.lineTo(-78*p,27+dx);g.fill()}g.restore();
-  if(hit){for(let i=0;i<(full?12:7);i++){const t=i*2.399;shard(ex+Math.cos(t)*(18+u*85),ty+Math.sin(t)*(20+u*58),t,9+u*14,i%2?'#dce2d7':'#7491a2',7)}}
- }else if(id==='spring'){
-  ring(hx,hy-7,35+charge*48*p,11+charge*17*p,'#94d795',4);
-  for(let i=0;i<(full?11:7);i++){const t=i*2.399+z*3,x=hx+Math.cos(t)*(38+u*22)*p,y=hy-18-(i%4)*18-z*55;pixel(x,y,5,13,'#95ce8e');pixel(x-4,y+4,13,5,'#d6efac')}
-  if(hit){ring(hx,py,15+u*63*p,20+u*53*p,'#e1ffd2',5);pixel(hx-5,py-23-z*17,10,34,'#e1ffd2');pixel(hx-17,py-11-z*17,34,10,'#e1ffd2')}
- }else if(id==='breath'){
-  for(let i=0;i<3+rank;i++){const a0=i*6.283/(3+rank)+z*7;shard(hx+Math.cos(a0)*50*p,py+Math.sin(a0)*34*p,a0+.8,28,artSkill34.breath.ink,4)}
-  if(hit){ring(ex,ty,12+u*66*p,10+u*35*p,'#c1eadb',4);shard(ex-48*u,ty,-.2,48+32*u,'#d8f6d5',7)}
- }else if(id==='iron'){
-  const w=35+charge*28*p,top=hy-h*.85,bot=hy-3;
-  g.strokeStyle='#8a5c2b';g.lineWidth=8;g.beginPath();g.moveTo(hx-w,top+20);g.lineTo(hx,top);g.lineTo(hx+w,top+20);g.lineTo(hx+w,bot-25);g.lineTo(hx,bot);g.lineTo(hx-w,bot-25);g.closePath();g.stroke();
-  g.strokeStyle='#f4d18a';g.lineWidth=4;g.stroke();g.fillStyle='#d9a64b';g.globalAlpha=fade*.18;g.fill();g.globalAlpha=fade;
-  if(hit){ring(hx,py,35+u*41*p,45+u*35*p,'#fff0ad',5);for(let i=0;i<6;i++)shard(hx+Math.cos(i*1.047)*w,py+Math.sin(i*1.047)*w,i*1.047,12,'#ffdd86')}
- }else if(id==='step'){
-  for(let i=0;i<4;i++){const xx=hx-(i+1)*22*p;g.globalAlpha=fade*(.48-i*.085);pixel(xx,py-28,13,58,'#a9a2d2');pixel(xx-7,py-5,27,7,'#efdaed')}
-  g.globalAlpha=fade;for(let i=0;i<3;i++)shard(hx-40+i*24,py+i*13,-.4,46*p,'#e5d7f3',4);
-  if(hit)ring(hx,py,18+u*60*p,10+u*30*p,'#e8d5f7',3)
- }
- if(full&&hit&&z>.63){
-  const f=Math.max(0,(z-.63)/.37),cx=id==='spring'||id==='iron'||id==='step'?hx:ex,cy=id==='spring'||id==='iron'||id==='step'?py:ty;
-  if(id==='spring'){for(let i=0;i<8;i++){const t=i*Math.PI/4;shard(cx+Math.cos(t)*f*38,cy+Math.sin(t)*f*25,t,24+f*20,'#f7f3b9',8)}}
-  else if(id==='fist'){for(let i=0;i<5;i++){const x=ex-60+i*26;shard(x,ey-5,(i-2)*.34-.7,22+f*34,'#c17d42',7);pixel(x,ey-10-f*42,8,8,'#ffdc8b')}}
-  else if(id==='break'){for(let i=0;i<8;i++){let t=i*.785;shard(cx+Math.cos(t)*f*88,cy+Math.sin(t)*f*45,t+.6,12+f*15,'#edf0dd',5)}}
-  else if(id==='breath'){ring(cx,cy,30+f*65,14+f*39,'#f2ffd6',5);ring(cx,cy,15+f*36,9+f*22,'#91c5c5',4)}
-  else if(id==='iron'){ring(cx,cy,34+f*52,43+f*37,'#ffdf92',5);for(let i=0;i<6;i++)shard(cx+Math.cos(i*1.047)*52,cy+Math.sin(i*1.047)*58,i*1.047+.4,22,'#ffe7af',4)}
-  else {shard(cx-30,cy+18,-.42,85+f*44,'#f1dfff',6);shard(cx+10,cy-12,.30,55+f*30,'#cab6ee',5)}
- }
- g.restore();
+ const frames=skillRaster35?.effects[id]?.sets[rank];if(!frames)return;
+ const phase=calm?.58:Math.max(0,Math.min(.999,z)),index=Math.floor(phase*frames.length);
+ const f=skillFrame35(id,rank,index),isDefensive=id==='spring'||id==='iron'||id==='step';
+ const fromX=hx+h*.19,fromY=hy-h*.48,targetX=ex,targetY=ey-size*.43;
+ let x=fromX,y=fromY;
+ if(isDefensive){x=hx;y=hy-h*.51}
+ else if(phase>=.50){x=targetX;y=targetY}
+ else if(phase>=.32){const t=Math.max(0,Math.min(1,(phase-.32)/.18));x=fromX+(targetX-fromX)*t;y=fromY+(targetY-fromY)*t}
+ let side=Math.round(h*(id==='iron'?1.45:id==='spring'?1.22:id==='step'?1.18:1.1));
+ // Keep a similar native pixel scale to the game's 162px body sprite.
+ g.save();g.imageSmoothingEnabled=false;g.drawImage(f,Math.round(x-side/2),Math.round(y-side/2),side,side);g.restore()
 }
+
 function drawSkillTitle34(g,id,rank,z,w,calm){
  if(z>.43&&!calm)return;
  const a=artSkill34[id],alpha=calm?1:Math.min(1,z*12,(.44-z)*8);
@@ -3709,7 +3727,7 @@ function initSkillDemo34(){
 }
 function playSkillDemo34(){
  const can=$('skillDemo34'),btn=$('skillPlay34');if(!can||!btn||modal!=='arts32')return;
- const token=++demoToken34,id=selectedSkill33,rank=selectedRank33,begin=performance.now(),duration=skillDuration34(id,rank),calm=calmMotion();
+ const token=++demoToken34,id=selectedSkill33,rank=selectedRank33,duration=skillDuration34(id,rank),calm=calmMotion();warmSkillFrames35(id,rank);const begin=performance.now();
  btn.disabled=true;btn.textContent='正在试演…';
  const frame=now=>{if(token!==demoToken34||modal!=='arts32'||!can.isConnected)return;const z=Math.min(1,(now-begin)/duration);
  paintSkillDemo34(can,id,rank,z===0?.01:z,calm);
@@ -3729,7 +3747,7 @@ function arts32(){
  const stages=YFDXSkills.stages.map((n,i)=>'<button data-skillrank33="'+i+'" aria-pressed="'+(selectedRank33===i)+'">'+n+'<small>'+(owned&&rank===i?'当前阶段':i===3?'圆满演出':'试阅')+'</small></button>').join('');
  const equipped=['active','passive'].map((type,k)=>{const label=type==='active'?'主动':'被动';return '<span>'+label+'</span>'+Array.from({length:YFDXSkills.slots[era()][k]},(_,i)=>{const key=kit[type][i];return '<button '+(key?'data-skillselect33="'+key+'"':'data-skilltype33="'+type+'"')+'>'+(key?skillIcon34(key,kit.owned[key])+defs[key].name:'＋ 空槽')+'</button>'}).join('')}).join('');
  const action=owned?'<button data-skilltoggle33="'+id+'">'+(armed?'卸下功法':'装配功法')+'</button>':'<button disabled>待藏经阁开放</button>';
- return '<div class="manual34"><div class="manualNav34"><button data-skillturn34="-1" aria-label="上一册">‹</button><div><strong>凡人 · 武学六册</strong><br><small>第 '+(idx+1)+' / '+names.length+' 册 · 已习得 '+Object.keys(kit.owned).length+'/6</small></div><button data-skillturn34="1" aria-label="下一册">›</button></div><div class="manualSpread34"><div class="manualLeaf34">'+skillIcon34(id,selectedRank33)+'<span class="manualStamp34">'+(owned?armed?'已装配':'已习得':'未习得')+'</span></div><div class="manualText34"><span class="school34">'+a.school+' · '+(s.type==='active'?'主动':'被动')+'</span><h3>'+s.name+'</h3><p>'+a.motto+'</p><p class="effect34">'+YFDXSkills.describe(id,selectedRank33)+'</p><p>'+(s.cd?'冷却 '+s.cd+' 次自身行动':'条件触发')+' · 武器通用</p></div></div><div class="manualMarks34">'+marks+'</div><div class="manualStages34">'+stages+'</div><div class="manualScene34"><canvas id="skillDemo34" width="480" height="228" aria-label="招式试演画面"></canvas><span class="demoTag34">'+YFDXSkills.stages[selectedRank33]+(selectedRank33===3?' · '+a.finish:' · 招式试演')+'</span></div><div class="manualActions34"><button id="skillPlay34" data-skillplay34>▶ 试演招式</button>'+action+'</div><div class="manualEquipped34">'+equipped+'</div><div class="manualTip34"><span>实际修为：'+(owned?YFDXSkills.stages[rank]:'尚未习得')+'</span><label>自动施法'+(era()?'':'（炼气解锁）')+'<input id="skillAuto33" type="checkbox" '+(kit.auto?'checked ':'')+(era()?'':'disabled')+' aria-label="自动施法"></label></div><div class="manualNote34">功法从藏经阁获取，修炼资源后续开放。'+(state.gongfa.archive.length?' · 旧秘籍档案 '+state.gongfa.archive.length+' 件已保留':'')+'</div></div>'
+ return '<div class="manual34"><div class="manualNav34"><button data-skillturn34="-1" aria-label="上一册">‹</button><div><strong>凡人 · 丹青武录</strong><br><small>第 '+(idx+1)+' / '+names.length+' 册 · 已习得 '+Object.keys(kit.owned).length+'/6</small></div><button data-skillturn34="1" aria-label="下一册">›</button></div><div class="manualSpread34"><div class="manualLeaf34">'+skillIcon34(id,selectedRank33)+'<span class="manualStamp34">'+(owned?armed?'已装配':'已习得':'未习得')+'</span></div><div class="manualText34"><span class="school34">'+a.school+' · '+(s.type==='active'?'主动':'被动')+'</span><h3>'+s.name+'</h3><p>'+a.motto+'</p><p class="effect34">'+YFDXSkills.describe(id,selectedRank33)+'</p><p>'+(s.cd?'冷却 '+s.cd+' 次自身行动':'条件触发')+' · 武器通用</p></div></div><div class="manualMarks34">'+marks+'</div><div class="manualStages34">'+stages+'</div><div class="manualScene34"><canvas id="skillDemo34" width="480" height="228" aria-label="招式试演画面"></canvas><span class="demoTag34">'+YFDXSkills.stages[selectedRank33]+(selectedRank33===3?' · '+a.finish:' · 招式试演')+'</span></div><div class="manualActions34"><button id="skillPlay34" data-skillplay34>▶ 试演招式</button>'+action+'</div><div class="manualEquipped34">'+equipped+'</div><div class="manualTip34"><span>实际修为：'+(owned?YFDXSkills.stages[rank]:'尚未习得')+'</span><label>自动施法'+(era()?'':'（炼气解锁）')+'<input id="skillAuto33" type="checkbox" '+(kit.auto?'checked ':'')+(era()?'':'disabled')+' aria-label="自动施法"></label></div><div class="manualNote34">功法从藏经阁获取，修炼资源后续开放。'+(state.gongfa.archive.length?' · 旧秘籍档案 '+state.gongfa.archive.length+' 件已保留':'')+'</div></div>'
 }
 
 function setKit33(kit){state.gongfa={...kit,archive:state.gongfa.archive};save();render();refreshSheet()}
