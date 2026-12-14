@@ -134,7 +134,26 @@
         if(!hp||!ep)break;
         if(hero){
           if(lost){
-            lost=false;legacyShield=true;emit(true,'眩晕');cool('');
+            // A mastered healing art may explicitly cleanse the existing
+            // one-action stun. It consumes the stunned action, not a bonus turn.
+            const canCleanse=kit.active.includes('spring')&&rank('spring')===3&&runtime.cd.spring===0;
+            let cleanse=false;
+            if(canCleanse){
+              if(kit.auto)cleanse=true;
+              else{
+                let selected;
+                do {selected=yield {kind:'choice',round,hp,maxHp:p.h,ep,shield:runtime.barrier,options:['normal','spring'],cooldowns:{...runtime.cd},status:'眩晕'};}
+                while(selected!=='normal'&&selected!=='spring');
+                cleanse=selected==='spring';
+              }
+            }
+            lost=false;legacyShield=true;
+            if(cleanse){
+              runtime.cd.spring=skills.spring.cd;
+              const heal=Math.min(p.h-hp,Math.round(p.h*skills.spring.values[3]));hp+=heal;
+              emit(true,'回春诀',0,heal,'解除眩晕');cool('spring');
+              legacyShield=false;
+            }else{emit(true,'眩晕');cool('')}
           }else{
             const available=ready();
             let selected='normal';
@@ -149,11 +168,9 @@
               runtime.cd[selected]=skills[selected].cd;
               if(selected==='spring'){
                 const heal=Math.min(p.h-hp,Math.round(p.h*skills.spring.values[rank('spring')]));hp+=heal;
-                // The current enemy engine has one player debuff (stun).
-                // Stunned turns cannot cast; future persistent debuffs must
-                // expose a removable status. No fake cleanse is emitted.
-                let sub='';if(rank('spring')===3&&lost){lost=false;sub='解除眩晕'}
-                emit(true,'回春诀',0,heal,sub);
+                // Stun cleansing is handled in the explicit stunned-action branch above.
+                // No negative status is invented when there is nothing to cleanse.
+                emit(true,'回春诀',0,heal);
               }else strike(true,skills[selected].values[rank(selected)],skills[selected].name,false,selected);
               if(legacyShield){lost=false;legacyShield=false}
             }
