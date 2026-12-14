@@ -72,4 +72,10 @@ const norm=api.normalize({realm:0,owned:{fist:0,break:1,breath:0,iron:3,bogus:0,
 equal(norm.active,['fist']);equal(norm.passive,['iron']);ok(!Object.hasOwn(norm.owned,'bogus')&&!Object.hasOwn(norm.owned,'spring'),'invalid ranks and unknown IDs filtered');
 const carried=run(api.encounter(p,0,1,dummy,1000,zero,cfg('iron',3),{barrier:0,guard:false}));
 equal(carried.events.filter(e=>!e.hero)[0].dmg,10,'carry does not refill shield');
+const boss=dummy.map(x=>[...x]);boss[17][1]=20;
+const slow={...p,s:0};
+let clean=run(api.encounter(slow,17,1,boss,600,()=>0,cfg('spring',3)),q=>q.status==='眩晕'?'spring':'normal');
+ok(clean.events.some(e=>e.label==='回春诀'&&e.sub==='解除眩晕'),'mastered heal can cleanse stun');
+clean=run(api.encounter(slow,17,1,boss,600,()=>0,cfg('spring',2)),q=>'normal');
+ok(clean.events.some(e=>e.hero&&e.label==='眩晕'),'non-mastered heal cannot cleanse');
 console.log('PASS: '+checks+' assertions; 1080 legacy seeded encounters; all 24 skill stages');
