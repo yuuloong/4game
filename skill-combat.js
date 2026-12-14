@@ -193,5 +193,33 @@
     if(enabled)result.runtime={...runtime,cd:{...runtime.cd}};
     return result;
   }
-  return Object.freeze({skills,stages,slots,normalize,describe,encounter});
+
+  // Migration preserves every retired item (including duplicate and high-realm
+  // manuals) verbatim in an archive. Only the three verified mortal names
+  // grant skills; unknown/legacy forms remain available for later compensation.
+  function migrate(save){
+    if(!save||!Array.isArray(save.gear)||save.gear.length!==8||!Array.isArray(save.bag))throw new TypeError('invalid save');
+    const old=save.gongfa&&typeof save.gongfa==='object'?save.gongfa:{};
+    const realm=Math.min(4,Math.max(0,Math.ceil((Number.isInteger(save.realm)?save.realm:0)/4)));
+    const kit=normalize({...old,realm});
+    const archive=Array.isArray(old.archive)?old.archive.filter(x=>x&&x.s===7&&Number.isSafeInteger(x.id)&&x.id>0).map(x=>({...x})): [];
+    const ids=new Set(archive.map(x=>x.id));
+    const known=Object.freeze({'竹简':'breath','旧拳谱':'fist','采药图':'spring'});
+    const convert=(i,worn=false)=>{
+      if(!i||i.s!==7)return;
+      if(!ids.has(i.id)){archive.push({...i});ids.add(i.id)}
+      const id=i.chapter===0&&Object.prototype.hasOwnProperty.call(known,i.name)?known[i.name]:null;
+      if(!id)return;
+      if(!Object.prototype.hasOwnProperty.call(kit.owned,id))kit.owned[id]=0;
+      if(worn){const list=kit[skills[id].type];if(!list.includes(id)&&list.length<slots[realm][skills[id].type==='active'?0:1])list.push(id)}
+    };
+    convert(save.gear[7],true);
+    for(const i of save.bag)convert(i);
+    const pending=Array.isArray(save.pending)?save.pending:[];
+    for(const i of pending)convert(i);
+    const gear=save.gear.slice();gear[7]=null;
+    return {...save,gear,bag:save.bag.filter(i=>i.s!==7),pending:pending.filter(i=>i.s!==7),
+      gongfa:{...normalize({...kit,realm}),archive}};
+  }
+  return Object.freeze({skills,stages,slots,normalize,describe,encounter,migrate});
 });
