@@ -110,16 +110,16 @@ function drawFx(c,o,x,y,scale=1,a=1){if(!o)return;c.save();c.globalAlpha=a;c.dra
 function initArt(){if(bg)return;bg=buildRoom();furnace=buildFurnace();lid=buildLid();try{const R=g.PIXELFX_NATIVE.require;fx={C:R("src/core/index.js"),fire:R("src/fx/fire/brazier.js"),spirit:R("src/fx/fire/spirit-flame.js"),burst:R("src/fx/pickups/collect-burst.js")};fireFx=fxSurface(fx.fire);spiritFx=fxSurface(fx.spirit,{palette:recipes[sel].ramp.concat("#ffffff")});fxReady=true}catch(e){console.warn("Alchemy native FX unavailable",e)}}
 function pill(c,x,y,color,quality=0){c.save();c.translate(Math.round(x),Math.round(y));poly(c,[[-7,-12],[7,-12],[12,-7],[12,7],[7,12],[-7,12],[-12,7],[-12,-7]],"#39271e");poly(c,[[-6,-10],[6,-10],[10,-6],[10,6],[6,10],[-6,10],[-10,6],[-10,-6]],color);fbox(c,-6,-7,7,3,"#ffefc0");fbox(c,-7,-4,3,6,"#fff2d0");fbox(c,4,5,5,3,"#78513c");if(quality){fbox(c,-3,-1,6,1,"#fff5c7");fbox(c,-2,1,4,1,"#fff5c7")}c.restore()}
 function draw(dt){
- const can=room(),c=can?.getContext("2d");if(!c)return;c.imageSmoothingEnabled=false;c.clearRect(0,0,320,244);c.drawImage(bg,0,0);
+ const can=room();if(!can)return;const h=Math.max(180,Math.min(720,Math.round(320*can.clientHeight/Math.max(1,can.clientWidth))));if(can.height!==h)can.height=h;const c=can.getContext("2d");c.imageSmoothingEnabled=false;c.clearRect(0,0,320,h);c.drawImage(bg,0,0,320,h);const dy=Math.round(h*.88)-215;
  const hot=mode==="running"?(hold||automatic?.95:.66):mode==="result"?.88:.35;
- if(fxReady){try{updateFx(fireFx,dt);drawFx(c,fireFx,113,218,1.45,hot)}catch(e){fxReady=false;console.warn(e)}}
- if(!fxReady){for(let i=0;i<8;i++)fbox(c,89+i*6,196-12*hash(i+Math.floor(clock*12)),5,14, i%2?"#f4b650":"#c75426")}
- c.drawImage(furnace,30,65);
+ if(fxReady){try{updateFx(fireFx,dt);drawFx(c,fireFx,113,218+dy,1.45,hot)}catch(e){fxReady=false;console.warn(e)}}
+ if(!fxReady){for(let i=0;i<8;i++)fbox(c,89+i*6,196+dy-12*hash(i+Math.floor(clock*12)),5,14, i%2?"#f4b650":"#c75426")}
+ c.drawImage(furnace,30,65+dy);
  const open=mode==="result",z=open?clamp((clock-settledAt)/.4):0;
- c.drawImage(lid,30,65-Math.round(32*smooth(z)));
- if(fxReady&&mode==="running"){try{updateFx(spiritFx,dt);drawFx(c,spiritFx,113,127,.72,round.overlap?.95:.48)}catch(e){console.warn(e)}}
- if(open){const p=clamp((clock-settledAt)/.65);if(outcome?.success){c.save();c.globalAlpha=clamp(p*2);pill(c,113,95-23*smooth(p)+Math.sin(clock*3)*2,recipes[sel].color,1);c.restore()}if(burstFx&&burstFx.t<burstFx.m.meta.duration){updateFx(burstFx,dt);drawFx(c,burstFx,113,121,1.6)}}
- if(mode==="running"&&round.overlap){for(let i=0;i<8;i++){let t=(clock*.5+i*.113)%1;fbox(c,96+Math.sin(t*8+i)*23,124-t*56,1+(i%3===0?1:0),2,recipes[sel].color)}}
+ c.drawImage(lid,30,65+dy-Math.round(32*smooth(z)));
+ if(fxReady&&mode==="running"){try{updateFx(spiritFx,dt);drawFx(c,spiritFx,113,127+dy,.72,round.overlap?.95:.48)}catch(e){console.warn(e)}}
+ if(open){const p=clamp((clock-settledAt)/.65);if(outcome?.success){c.save();c.globalAlpha=clamp(p*2);pill(c,113,95+dy-23*smooth(p)+Math.sin(clock*3)*2,recipes[sel].color,1);c.restore()}if(burstFx&&burstFx.t<burstFx.m.meta.duration){updateFx(burstFx,dt);drawFx(c,burstFx,113,121+dy,1.6)}}
+ if(mode==="running"&&round.overlap){for(let i=0;i<8;i++){let t=(clock*.5+i*.113)%1;fbox(c,96+Math.sin(t*8+i)*23,124+dy-t*56,1+(i%3===0?1:0),2,recipes[sel].color)}}
 }
 function pick(i){if(mode==="running"||mode==="paused")return;sel=i;mode="idle";round=null;outcome=null;hold=false;automatic=false;burstFx=null;if(fxReady)spiritFx=fxSurface(fx.spirit,{palette:recipes[i].ramp.concat("#ffffff")});refresh()}
 function begin(auto=false){if(mode==="running"||mode==="paused"||auto&&mastery[sel]<3)return;automatic=auto;round=fresh(sel,mastery[sel],++serial+5);mode="running";hold=false;outcome=null;burstFx=null;sound("hit");refresh()}
