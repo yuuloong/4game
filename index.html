@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#887463"><title>一斧登仙 · P1c 丹青武录</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#887463"><title>一斧登仙 · P1d 实体秘籍</title><style>
 :root{--gold:#ffda87;--ink:#ffe9bc;--muted:#bcd2c4;--green:#bceda8;--shadow:#0e302a;--edge:#52776a;--panel:#234b42;--panel2:#345d4c;--bg:#12382f;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:#0d2929;color:var(--ink);font:14px/1.3 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;overscroll-behavior:none}
@@ -997,6 +997,77 @@ body{background:#422f26}
 #sheetBody .manualStamp34{transform:none}
 .manualIcon34{image-rendering:pixelated;object-fit:contain}
 @media(max-height:700px){#sheetBody .manualLeaf34 .manualIcon34{max-height:87px}#sheetBody .manualSpread34{min-height:122px}}
+
+/* P1d physical book: no modal frame around the book, one continuous spread. */
+#overlay.skillopen34{align-items:center;padding:calc(env(safe-area-inset-top) + 8px) 0 calc(env(safe-area-inset-bottom) + 8px);background:#30291fc9;perspective:1200px}
+#overlay.skillopen34>.sheet{width:min(100%,570px);height:auto;max-height:96dvh;display:block;padding:0!important;overflow:visible;border:0!important;border-image:none!important;box-shadow:none!important;background:transparent!important;border-radius:0}
+#overlay.skillopen34 .sheethead{display:none}
+#overlay.skillopen34 #sheetBody{overflow:visible;padding:0!important;margin:0;max-height:none}
+.bookWrap36{position:relative;width:calc(100% - 48px);margin:auto;color:#60452e;perspective:1000px}
+.bookTop36{display:flex;justify-content:space-between;align-items:center;margin:0 4px 8px;color:#ffebc2;text-shadow:0 1px #3b281a;font-size:12px;letter-spacing:.08em}
+.bookTop36 button,.bookArrow36{border:1px solid #c4a16d;background:linear-gradient(#9a7147,#69472c);box-shadow:inset 0 1px #caa16a,0 3px #45321f;color:#fff0cc;border-radius:6px;min-height:35px;min-width:30px;font-weight:700}
+.bookTop36 button{padding:4px 10px}
+.book36{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:430px;height:min(69dvh,530px);padding:6px 7px 10px;background:#694829;border:2px solid #3d2a1c;border-radius:10px 10px 7px 7px;box-shadow:0 4px #b79a69,0 7px #5e4029,0 10px #c3a878,0 13px #4f3423,0 19px 28px #1e170eaa}
+.book36::before{content:'';position:absolute;inset:3px 3px 5px;z-index:-1;border:1px solid #c29a61;border-radius:7px;pointer-events:none;background:repeating-linear-gradient(90deg,#85623e 0 1px,#72502e 1px 3px)}
+.bookPage36{position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:48% 52%;background:#eedbb4 var(--grain30);background-image:var(--grain30);overflow:hidden;border:1px solid #ad8c5e}
+.bookLeft36{border-radius:5px 1px 1px 4px;box-shadow:inset -8px 0 12px #99734542,inset 2px -3px #d2b587,inset 0 -5px #bfa073}
+.bookRight36{border-radius:1px 5px 4px 1px;box-shadow:inset 8px 0 12px #99734542,inset -2px -3px #d2b587,inset 0 -5px #bfa073}
+.bookSpine36{position:absolute;z-index:3;left:50%;width:10px;transform:translateX(-50%);top:9px;bottom:9px;pointer-events:none;background:linear-gradient(90deg,#bca07800,#8c6b443d 24%,#72533388 50%,#9b79513f 75%,#bca07800);border-radius:40%}
+.bookSection36{min-width:0;min-height:0;display:flex;flex-direction:column;gap:5px;padding:10px 8px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b4976b transparent}
+.bookLeft36 .bookSection36{padding-right:10px}
+.bookRight36 .bookSection36{padding-left:10px}
+.bookSection36+ .bookSection36{border-top:1px solid #b99a6e;box-shadow:inset 0 1px #fff1cf}
+.bookHeading36{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:#85552b;letter-spacing:.06em;line-height:1.25;white-space:nowrap}
+.bookHeading36::before,.bookHeading36::after{content:'';height:1px;flex:1;background:#b5976f}
+.bookArt36{align-items:center;text-align:center;justify-content:flex-start}
+.bookArt36 .manualIcon34{width:min(72%,100px);height:auto;max-height:94px;object-fit:contain;filter:drop-shadow(1px 2px 1px #8b6c4660)}
+.bookArt36 h3{font-family:serif;font-size:clamp(17px,5vw,24px);letter-spacing:.07em;line-height:1.05;margin:0;color:#704524}
+.bookArt36 .bookRank36{font-size:11px;color:#875f35;line-height:1.3}
+.bookSection36 p{font-size:12px;line-height:1.45;margin:0;overflow-wrap:anywhere}
+.bookVerse36{font-family:serif;color:#93653d;font-style:italic}
+.bookEffect36{font-weight:700;color:#624126;padding:5px 0;border-top:1px dashed #bca076;border-bottom:1px dashed #bca076}
+.bookCondition36{color:#876c47;font-size:11px!important}
+.bookButton36{font-size:12px;font-weight:700;color:#fff2d5;background:linear-gradient(#b38b52,#8a5e34);border:1px solid #8e6537;border-radius:5px;box-shadow:inset 0 1px #e4bf87,0 2px #79512f;min-height:35px;padding:5px 4px;width:100%;margin-top:auto;line-height:1.2}
+.bookButton36:disabled{opacity:.6;box-shadow:none}
+.bookButton36[data-skillplay34]{background:linear-gradient(#829469,#526d4c);border-color:#4e6747;box-shadow:0 2px #40563e}
+.bookArt36 .bookButton36{min-height:30px;margin-top:1px}
+.bookDemo36 .bookHeading36{margin-bottom:1px}
+.bookDemoFrame36{position:relative;flex:1;min-height:68px;max-height:135px;overflow:hidden;border:2px solid #9d794c;border-radius:4px;background:#cbb48c;display:flex;align-items:center;justify-content:center}
+#sheetBody .bookDemoFrame36 #skillDemo34{display:block;width:100%;height:100%;max-height:none;object-fit:contain;image-rendering:pixelated}
+.bookDemo36 p{font-size:10px;color:#80613e;text-align:center}
+.bookStageTrack36{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;text-align:center;font-size:9px;color:#876b47}
+.bookStageTrack36 span{border-top:3px solid #c5ad84;padding-top:4px}
+.bookStageTrack36 .reached{border-color:#84965d;color:#567041}
+.bookStageTrack36 .current{font-weight:800;color:#8b5b2b;border-color:#b07835}
+.bookMaterial36{display:grid;gap:2px}
+.bookMaterial36>div:first-child{display:flex;justify-content:space-between;gap:2px;font-size:10px;color:#77583a}
+.bookMaterial36 b{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:10px}
+.bookMeter36{height:6px;border:1px solid #bd9e70;border-radius:2px;background:#dbc59c;overflow:hidden}
+.bookMeter36 i{display:block;height:100%;background:#91a36b}
+.bookUpgrade36 .bookNext36{font-size:11px;color:#74522f}
+.bookUpgrade36 .bookButton36{margin-top:auto}
+.bookArrow36{position:absolute;z-index:6;top:50%;transform:translateY(-50%);font-size:24px;line-height:1;min-height:44px;min-width:29px;padding:3px}
+.bookArrow36.prev{left:-33px}.bookArrow36.next{right:-33px}
+.bookBottom36{display:flex;justify-content:space-between;align-items:center;gap:4px;color:#f7e3b9;font-size:10px;margin-top:17px;padding:0 2px;line-height:1.2}
+.bookBottom36 label{display:flex;align-items:center;gap:3px}
+.bookBottom36 input{width:16px;height:16px;accent-color:#8da26c}
+.bookWrap36[data-motion]:not([data-motion=""]) .bookArrow36,.bookWrap36[data-motion]:not([data-motion=""]) .bookTop36 button{pointer-events:none}
+.bookFly36{position:fixed;z-index:10;left:50%;top:50%;width:176px;height:176px;margin:-88px;pointer-events:none;filter:drop-shadow(0 10px 12px #1d160e88);transform-origin:center;will-change:transform,opacity}
+.bookFly36 img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.bookWrap36[data-motion="opening"] .book36,.bookWrap36[data-motion="closing"] .book36{opacity:0}
+.bookLeafMotion36{position:absolute;z-index:8;top:7px;bottom:10px;width:calc(50% - 7px);background:#f2e2c0 var(--grain30);background-image:var(--grain30);border:1px solid #af8d5e;box-shadow:inset 0 0 10px #9c754643,0 2px 5px #67462d44;pointer-events:none;backface-visibility:visible;transform-style:preserve-3d;will-change:transform}
+.bookLeafMotion36.forward{right:7px;transform-origin:left center}
+.bookLeafMotion36.backward{left:7px;transform-origin:right center}
+.bookLeafMotion36::before{content:'';position:absolute;inset:6px;border:1px solid #c9ad82;box-shadow:inset 0 0 0 2px #ecd7af;pointer-events:none}
+.bookLeafMotion36::after{content:'';position:absolute;top:0;bottom:0;width:12%;background:linear-gradient(90deg,#a6814e46,transparent);left:0}
+.bookPage36.inkFlash36{animation:bookGlow36 .9s ease-out}
+.inkFlash36 .bookEffect36,.inkFlash36 .bookNext36{animation:bookInk36 .85s ease-out}
+@keyframes bookGlow36{0%{box-shadow:inset 0 0 5px #ffe9a0}26%{box-shadow:inset 0 0 28px #fff9bb,0 0 14px #ffdf84}100%{box-shadow:inset 0 0 0 #ffefbb00}}
+@keyframes bookInk36{0%{opacity:.08;clip-path:inset(0 100% 0 0)}25%{opacity:.6}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+@media(max-height:730px){.book36{min-height:355px;height:min(71dvh,470px)}.bookSection36{padding:6px 5px;gap:4px}.bookLeft36 .bookSection36{padding-right:7px}.bookRight36 .bookSection36{padding-left:7px}.bookArt36 .manualIcon34{max-height:64px}.bookSection36 p{font-size:11px}.bookHeading36{font-size:11px}.bookButton36{min-height:30px;font-size:11px}.bookDemoFrame36{min-height:58px}.bookStageTrack36 span{padding-top:2px}.bookBottom36{margin-top:16px}}
+@media(max-height:570px){.book36{min-height:270px;height:68dvh}.bookArt36 .manualIcon34{max-height:42px}.bookTop36{margin-bottom:4px}.bookSection36{gap:2px;padding:4px}.bookArt36 h3{font-size:15px}.bookHeading36{font-size:10px}.bookButton36{min-height:26px}.bookStageTrack36{font-size:8px}.bookDemoFrame36{min-height:40px}.bookBottom36{margin-top:15px}}
+@media(max-width:350px){.bookWrap36{width:calc(100% - 38px)}.bookArrow36.prev{left:-25px}.bookArrow36.next{right:-25px}.bookArrow36{min-width:23px;padding:0;font-size:21px}.bookSection36{padding-left:4px;padding-right:4px}.bookArt36 h3{font-size:17px}.bookCondition36{font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){.bookPage36.inkFlash36,.inkFlash36 .bookEffect36,.inkFlash36 .bookNext36{animation:none}}
 </style></head><body>
 <main class="garden" id="garden">
   <section class="vista" id="sceneWrap">
@@ -2174,7 +2245,7 @@ function render(){document.documentElement.dataset.realmTheme=era()===0?'mortal'
  $('prize32').classList.toggle('ready',road().chests.some(Boolean));
  drawPortrait();stageWasActive=true;
  $('power').textContent=fmt(power());$('stones').textContent=fmt(state.stones);$('chops').textContent=fmt(state.chops);$('realm').textContent=REALMS[state.realm];$('cultText').textContent=state.realm===LIMIT?'本版已满':state.realm%4===0&&state.cult>=needed()?'已圆满':fmt(state.cult)+' / '+needed();$('cultFill').style.width=(state.realm===LIMIT?100:clamp(state.cult/needed()*100,0,100))+'%';$('treeLabel').textContent=state.dew?'灵树 Lv.'+state.tree:'休养中 · 补充灵液';
-let stats=total();$('attackStat').textContent=fmt(stats.attack);$('hpStat').textContent=fmt(stats.hp);$('defStat').textContent=fmt(stats.def);$('bagCount').textContent=`${state.bag.length}/${MAXBAG}`;let t=total();$('gearCount').textContent=state.gear.slice(0,7).filter(Boolean).length+'/7';const wornKey=era()+'|'+state.gear.map(i=>i?.id||0).join(',')+'|'+JSON.stringify(skillKit33());
+let stats=total();$('attackStat').textContent=fmt(stats.attack);$('hpStat').textContent=fmt(stats.hp);$('defStat').textContent=fmt(stats.def);$('bagCount').textContent=`${state.bag.length}/${MAXBAG}`;let t=total();$('gearCount').textContent=state.gear.slice(0,7).filter(Boolean).length+'/7';const wornKey=era()+'|'+state.gear.map(i=>i?.id||0).join(',')+'|'+JSON.stringify(skillKit33())+'|'+(state.recentSkill36||'');
  if ($('miniSlots').dataset.gear!==wornKey){
  $('miniSlots').dataset.gear=wornKey;
  $('miniSlots').innerHTML=state.gear.map((i,s)=>s===7?skillShortcut33():`<button class="mini-slot ${i?'':'blank'}" data-quality30="${i?.q??0}" style="--frame:${i?COL[i.q]:'#52796f'}" aria-label="查看${SLOTS[s]}"><div class="iconbox q${i?.q??0}">${i?icon(i):'<span class="empty21">＋</span>'}</div><div class="slot-copy"><span class="slot-name">${i?i.name:SLOTS[s]}</span><small class="slot-level">${i?'Lv.'+i.lv:'未装备'}</small></div></button>`).join('')}renderLatest()}
@@ -2185,7 +2256,7 @@ function renderLatest(){if(!lastItem){
   }const card=$('latest');
  const key=[lastItem.id,lastItem.locked,delta(lastItem),inBag(lastItem),state.gear[lastItem.s]?.id,'31'].join(':');
  if(card.dataset.prev!==key){const i=lastItem,d=delta(i),bag=inBag(i),worn=state.gear[i.s]?.id===i.id;card.innerHTML='<div class="iconbox q'+i.q+'">'+icon(i)+'</div><button class="latest31" data-latest31 aria-label="查看最近掉落"><span class="hint31">新获</span><span class="iname q'+i.q+'">'+Q[i.q]+' · '+i.name+'</span><span class="delta '+(d<0?'bad':'')+'">'+(worn?'已装备':bag?'战力 '+signed(d):'已分解')+' ›</span></button>';card.dataset.prev=key}card.style.borderColor=COL[lastItem.q]}
-function showSheet(tab){if(judging)return;if(tab==='bag'&&modal!=='bag'){bagFilter23='all';bagSelected23=null;}if(tab==='record'){inspectTier=era();tryTime=-Infinity;tryPainted=-Infinity;}sheetNote='';modal=tab;document.querySelector('.sheet').scrollTop=0;$('overlay').hidden=false;refreshSheet()}function closeSheet(){if(modal==='storm')return;modal='';if(active20&&!award){refresh20();if(!run)field20()}$('overlay').hidden=true;document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'))}function refreshSheet(){$('overlay').classList.toggle('bagopen24',modal==='bag');$('overlay').classList.toggle('skillopen34',modal==='arts32');if(!modal||customSheet())return;if(modal==='gear'||modal==='bag')queueMicrotask(paintFit);
+function showSheet(tab){if(judging)return;if(modal==='arts32'&&tab!=='arts32')bookClearMotion36();const opening=tab==='arts32'&&modal!=='arts32';if(opening){bookOrigin36=bookRect36(bookSource36());bookSelect36(recentSkill36(skillKit33()))}if(tab==='bag'&&modal!=='bag'){bagFilter23='all';bagSelected23=null;}if(tab==='record'){inspectTier=era();tryTime=-Infinity;tryPainted=-Infinity;}sheetNote='';modal=tab;document.querySelector('.sheet').scrollTop=0;$('overlay').hidden=false;refreshSheet();if(opening)bookOpen36()}function closeSheet(){if(modal==='arts32'){bookClose36();return}closeSheetNow36()}function closeSheetNow36(){if(modal==='storm')return;modal='';bookClearMotion36();if(active20&&!award){refresh20();if(!run)field20()}$('overlay').hidden=true;$('overlay').classList.remove('skillopen34');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'))}function refreshSheet(){$('overlay').classList.toggle('bagopen24',modal==='bag');$('overlay').classList.toggle('skillopen34',modal==='arts32');if(!modal||customSheet())return;if(modal==='gear'||modal==='bag')queueMicrotask(paintFit);
   const panel = {arts32:['功法',arts32],tasks:['灵泉任务',taskPanel],market:['青云坊市',marketPanel],tree:['灵树养成',spiritPanel]}[modal];
   if (panel) {
     $('sheetTitle').textContent=panel[0];
@@ -3737,17 +3808,128 @@ function playSkillDemo34(){
 function skillIcon33(id){return skillIcon34(id,skillKit33().owned[id]??0)}
 function skillKit33(){return YFDXSkills.normalize({...state.gongfa,realm:era()})}
 function skillShortcut33(){
- const kit=skillKit33(),id=kit.active[0]||kit.passive[0],n=kit.active.length+kit.passive.length;
+ const kit=skillKit33(),n=kit.active.length+kit.passive.length,id=n?recentSkill36(kit):null;
  return '<button class="mini-slot '+(n?'':'blank')+'" data-skillshortcut33 aria-label="管理功法" style="--frame:#b18b53"><div class="iconbox">'+(id?skillIcon33(id):skillIcon33('breath'))+'</div><div class="slot-copy"><span class="slot-name">功法</span><small class="slot-level">'+(n?n+' 式':'待习得')+'</small></div></button>'
 }
 
+
+/* P1d physical book. Recent equipment metadata deliberately lives outside
+   gongfa normalization so legacy migration cannot discard it. */
+const BOOK_PREVIEW36=false;
+let bookBusy36=false,bookAnimToken36=0,bookOrigin36=null,bookFlyNode36=null;
+const bookCosts36=[[20,100,0],[50,250,0],[100,500,1]];
+function bookWallet36(){
+ const value=n=>Number.isSafeInteger(n)&&n>=0?n:0;
+ return {insight:value(state.skillWallet36?.insight),seal:value(state.skillWallet36?.seal),stones:value(state.stones)}
+}
+function recentSkill36(kit){
+ const ids=[...kit.active,...kit.passive];
+ return ids.includes(state.recentSkill36)?state.recentSkill36:ids[0]||Object.keys(kit.owned)[0]||'fist'
+}
+function bookUpgradeInfo36(id,kit=skillKit33(),wallet=bookWallet36()){
+ const rank=kit.owned[id];
+ if(!Number.isInteger(rank)||rank<0||rank>=3)return {rank,need:null,ready:false};
+ const need=bookCosts36[rank];
+ return {rank,need,ready:wallet.insight>=need[0]&&wallet.stones>=need[1]&&wallet.seal>=need[2]}
+}
+function bookApplyUpgrade36(id){
+ if(run||modal!=='arts32')return false;
+ const kit=skillKit33(),wallet=bookWallet36(),info=bookUpgradeInfo36(id,kit,wallet);
+ if(!info.ready)return false;
+ const [insight,stones,seal]=info.need;
+ kit.owned[id]++;
+ state.skillWallet36={insight:wallet.insight-insight,seal:wallet.seal-seal};
+ state.stones-=stones;selectedRank33=kit.owned[id];setKit33(kit);
+ play('up');const page=document.querySelector('.bookRight36');if(page)page.classList.add('inkFlash36');return true
+}
+function bookMeter36(label,have,need){
+ const percent=Math.min(100,Math.max(0,100*have/Math.max(1,need)));
+ return '<div class="bookMaterial36"><div><span>'+label+'</span><b>'+fmt(have)+'/'+fmt(need)+'</b></div><div class="bookMeter36" role="progressbar" aria-label="'+label+'" aria-valuenow="'+Math.min(have,need)+'" aria-valuemin="0" aria-valuemax="'+need+'"><i style="width:'+percent+'%"></i></div></div>'
+}
+function bookSource36(){
+ const chosen=document.querySelector('[data-skillshortcut33] .manualIcon34');
+ if(chosen&&chosen.getBoundingClientRect().width>0)return chosen;
+ return $('book32')||$('miniSlots')
+}
+function bookRect36(node){
+ const r=node?.getBoundingClientRect();
+ if(r&&r.width>0&&r.height>0)return {x:r.left+r.width/2,y:r.top+r.height/2,w:Math.min(r.width,r.height)};
+ return {x:innerWidth/2,y:innerHeight*.82,w:38}
+}
+function bookFly36(id,rank){
+ if(bookFlyNode36)bookFlyNode36.remove();
+ const node=document.createElement('div');node.className='bookFly36';node.innerHTML=skillIcon34(id,rank);$('overlay').appendChild(node);bookFlyNode36=node;return node
+}
+function bookClearMotion36(){
+ bookAnimToken36++;bookBusy36=false;if(bookFlyNode36){bookFlyNode36.remove();bookFlyNode36=null}
+ const wrap=document.querySelector('.bookWrap36');if(wrap)wrap.dataset.motion='';
+ document.querySelectorAll('.bookLeafMotion36').forEach(n=>n.remove())
+}
+async function bookAnimate36(node,frames,ms){
+ if(calmMotion()||typeof node.animate!=='function')return;
+ try{await node.animate(frames,{duration:ms,easing:'cubic-bezier(.24,.68,.26,1)',fill:'both'}).finished}catch(e){}
+}
+function bookSelect36(id){
+ const kit=skillKit33();if(!YFDXSkills.skills[id])return;
+ selectedSkill33=id;selectedRank33=kit.owned[id]??0;
+}
+function bookLeaf36(direction){
+ const book=document.querySelector('.book36');if(!book)return null;
+ const leaf=document.createElement('div');leaf.className='bookLeafMotion36 '+(direction>0?'forward':'backward');book.appendChild(leaf);return leaf
+}
+async function bookOpen36(){
+ const wrap=document.querySelector('.bookWrap36');if(!wrap||modal!=='arts32')return;
+ if(calmMotion()){bookClearMotion36();return}
+ const token=++bookAnimToken36;bookBusy36=true;wrap.dataset.motion='opening';
+ const fly=bookFly36(selectedSkill33,selectedRank33),r=bookOrigin36||bookRect36(bookSource36()),dx=r.x-innerWidth/2,dy=r.y-innerHeight/2,s=Math.max(.12,r.w/176);
+ await bookAnimate36(fly,[{transform:'translate('+dx+'px,'+dy+'px) scale('+s+') rotate(-7deg)',opacity:.95},{transform:'translate(0,-8px) scale(1.16) rotate(0deg)',opacity:1}],440);
+ if(token!==bookAnimToken36||modal!=='arts32')return;
+ wrap.dataset.motion='';const leaf=bookLeaf36(1);if(leaf)leaf.style.background='#886445';
+ await bookAnimate36(fly,[{transform:'translate(0,-8px) scale(1.16) rotateY(0deg)',opacity:1},{transform:'translate(-38px,-8px) scale(1.22) rotateY(-90deg)',opacity:0}],300);
+ if(token!==bookAnimToken36||modal!=='arts32')return;
+ fly.remove();bookFlyNode36=null;
+ if(leaf){await bookAnimate36(leaf,[{transform:'rotateY(-84deg)'},{transform:'rotateY(-180deg)',opacity:.2}],310);leaf.remove()}
+ if(token===bookAnimToken36)bookClearMotion36()
+}
+async function bookTurn36(delta){
+ if(bookBusy36||modal!=='arts32')return;
+ const ids=Object.keys(YFDXSkills.skills),id=ids[(ids.indexOf(selectedSkill33)+delta+ids.length)%ids.length];
+ if(calmMotion()){bookSelect36(id);refreshSheet();return}
+ const token=++bookAnimToken36;bookBusy36=true;
+ const wrap=document.querySelector('.bookWrap36');if(wrap)wrap.dataset.motion='turning';
+ ++demoToken34;const oldLeaf=bookLeaf36(delta);
+ if(oldLeaf)await bookAnimate36(oldLeaf,[{transform:'rotateY(0deg)'},{transform:'rotateY('+(-delta*87)+'deg)'}],230);
+ if(token!==bookAnimToken36||modal!=='arts32')return;
+ bookSelect36(id);refreshSheet();
+ const nextWrap=document.querySelector('.bookWrap36');if(nextWrap)nextWrap.dataset.motion='turning';
+ const leaf=bookLeaf36(delta);
+ if(leaf){await bookAnimate36(leaf,[{transform:'rotateY('+(-delta*87)+'deg)'},{transform:'rotateY('+(-delta*180)+'deg)',opacity:.1}],240);leaf.remove()}
+ if(token===bookAnimToken36)bookClearMotion36()
+}
+async function bookClose36(){
+ if(modal!=='arts32')return;
+ // Closing during any other animation cancels it, rather than trapping input.
+ bookClearMotion36();const token=++bookAnimToken36;bookBusy36=true;++demoToken34;
+ if(calmMotion()){bookClearMotion36();closeSheetNow36();return}
+ const wrap=document.querySelector('.bookWrap36'),leaf=bookLeaf36(-1);if(wrap)wrap.dataset.motion='turning';
+ if(leaf){await bookAnimate36(leaf,[{transform:'rotateY(-180deg)'},{transform:'rotateY(0deg)'}],280);leaf.remove()}
+ if(token!==bookAnimToken36||modal!=='arts32')return;
+ if(wrap)wrap.dataset.motion='closing';
+ const kit=skillKit33(),id=recentSkill36(kit),fly=bookFly36(id,kit.owned[id]??0),r=bookRect36(bookSource36()),target=r.w>0?r:bookOrigin36;
+ const dx=target.x-innerWidth/2,dy=target.y-innerHeight/2,s=Math.max(.12,target.w/176);
+ await bookAnimate36(fly,[{transform:'translate(0,0) scale(1.16)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale('+s+') rotate(-7deg)',opacity:.15}],420);
+ if(token===bookAnimToken36){bookClearMotion36();closeSheetNow36()}
+}
 function arts32(){
- const kit=skillKit33(),defs=YFDXSkills.skills,names=Object.keys(defs),id=selectedSkill33,s=defs[id],rank=kit.owned[id],owned=Number.isInteger(rank),armed=kit[s.type].includes(id),idx=names.indexOf(id),a=artSkill34[id];
- const marks=names.map((k,i)=>'<button data-skillselect33="'+k+'" aria-pressed="'+(k===id)+'" aria-label="'+defs[k].name+'">'+(i+1)+'</button>').join('');
- const stages=YFDXSkills.stages.map((n,i)=>'<button data-skillrank33="'+i+'" aria-pressed="'+(selectedRank33===i)+'">'+n+'<small>'+(owned&&rank===i?'当前阶段':i===3?'圆满演出':'试阅')+'</small></button>').join('');
- const equipped=['active','passive'].map((type,k)=>{const label=type==='active'?'主动':'被动';return '<span>'+label+'</span>'+Array.from({length:YFDXSkills.slots[era()][k]},(_,i)=>{const key=kit[type][i];return '<button '+(key?'data-skillselect33="'+key+'"':'data-skilltype33="'+type+'"')+'>'+(key?skillIcon34(key,kit.owned[key])+defs[key].name:'＋ 空槽')+'</button>'}).join('')}).join('');
- const action=owned?'<button data-skilltoggle33="'+id+'">'+(armed?'卸下功法':'装配功法')+'</button>':'<button disabled>待藏经阁开放</button>';
- return '<div class="manual34"><div class="manualNav34"><button data-skillturn34="-1" aria-label="上一册">‹</button><div><strong>凡人 · 丹青武录</strong><br><small>第 '+(idx+1)+' / '+names.length+' 册 · 已习得 '+Object.keys(kit.owned).length+'/6</small></div><button data-skillturn34="1" aria-label="下一册">›</button></div><div class="manualSpread34"><div class="manualLeaf34">'+skillIcon34(id,selectedRank33)+'<span class="manualStamp34">'+(owned?armed?'已装配':'已习得':'未习得')+'</span></div><div class="manualText34"><span class="school34">'+a.school+' · '+(s.type==='active'?'主动':'被动')+'</span><h3>'+s.name+'</h3><p>'+a.motto+'</p><p class="effect34">'+YFDXSkills.describe(id,selectedRank33)+'</p><p>'+(s.cd?'冷却 '+s.cd+' 次自身行动':'条件触发')+' · 武器通用</p></div></div><div class="manualMarks34">'+marks+'</div><div class="manualStages34">'+stages+'</div><div class="manualScene34"><canvas id="skillDemo34" width="480" height="228" aria-label="招式试演画面"></canvas><span class="demoTag34">'+YFDXSkills.stages[selectedRank33]+(selectedRank33===3?' · '+a.finish:' · 招式试演')+'</span></div><div class="manualActions34"><button id="skillPlay34" data-skillplay34>▶ 试演招式</button>'+action+'</div><div class="manualEquipped34">'+equipped+'</div><div class="manualTip34"><span>实际修为：'+(owned?YFDXSkills.stages[rank]:'尚未习得')+'</span><label>自动施法'+(era()?'':'（炼气解锁）')+'<input id="skillAuto33" type="checkbox" '+(kit.auto?'checked ':'')+(era()?'':'disabled')+' aria-label="自动施法"></label></div><div class="manualNote34">功法从藏经阁获取，修炼资源后续开放。'+(state.gongfa.archive.length?' · 旧秘籍档案 '+state.gongfa.archive.length+' 件已保留':'')+'</div></div>'
+ const kit=skillKit33(),defs=YFDXSkills.skills,ids=Object.keys(defs),id=selectedSkill33,s=defs[id],a=artSkill34[id],rank=kit.owned[id],owned=Number.isInteger(rank),r=owned?rank:0,armed=kit[s.type].includes(id);
+ selectedRank33=r;
+ const wallet=bookWallet36(),up=bookUpgradeInfo36(id,kit,wallet);
+ const track=YFDXSkills.stages.map((n,i)=>'<span class="'+(owned&&i===rank?'current':owned&&i<rank?'reached':'')+'">'+n+'</span>').join('');
+ const equip=owned?'<button class="bookButton36" data-skilltoggle33="'+id+'">'+(armed?'已装配 · 卸下':'装配功法')+'</button>':'<button class="bookButton36" disabled>尚未习得</button>';
+ const conditions={fist:'主动释放 · 替代普攻；冷却结束可选。',spring:'主动释放 · 恢复生命；圆满可净化眩晕。',break:'主动释放 · 命中削弱敌方防御。',breath:'普攻积蓄气息，达到次数后触发。',iron:'战斗开始形成护盾；破盾时按阶段判定。',step:'累计受到攻击后触发减伤；圆满反击。'};
+ let upgrade=owned&&rank===3?'<p class="bookNext36">四境贯通，功法已圆满。</p><button class="bookButton36" disabled>已臻圆满</button>':!owned?'<p class="bookNext36">先习得此功法，再进行参悟。</p><button class="bookButton36" disabled>待习得</button>':'<p class="bookNext36">下阶 · '+YFDXSkills.stages[rank+1]+'<br>'+YFDXSkills.describe(id,rank+1)+'</p>'+bookMeter36('心得',wallet.insight,up.need[0])+bookMeter36('灵石',wallet.stones,up.need[1])+(up.need[2]?bookMeter36('圆满材料',wallet.seal,up.need[2]):'')+'<button class="bookButton36" data-bookupgrade36 '+(up.ready?'':'disabled')+'>'+(up.ready?'参悟升级':'材料不足')+'</button>';
+ const previewNote=BOOK_PREVIEW36?'体验资源 · 独立存档':'心得及圆满材料获取待藏经阁开放';
+ return '<div class="bookWrap36" data-motion=""><header class="bookTop36"><span>凡人武录 · '+(ids.indexOf(id)+1)+' / '+ids.length+'</span><button data-bookclose36 aria-label="合上秘籍">合卷 ×</button></header><button class="bookArrow36 prev" data-skillturn33="-1" aria-label="上一册">‹</button><div class="book36"><div class="bookPage36 bookLeft36"><section class="bookSection36 bookArt36"><div class="bookHeading36">功法</div>'+skillIcon34(id,r)+'<h3>'+s.name+'</h3><div class="bookRank36">'+(s.type==='active'?'主动':'被动')+' · '+(owned?YFDXSkills.stages[r]:'未习得')+'</div>'+equip+'</section><section class="bookSection36 bookDemo36"><div class="bookHeading36">招式试演</div><div class="bookDemoFrame36"><canvas id="skillDemo34" width="480" height="228" aria-label="招式试演"></canvas></div><p>'+YFDXSkills.stages[r]+' · '+(r===3?a.finish:'当前招式')+'</p><button class="bookButton36" id="skillPlay34" data-skillplay34 '+(owned?'':'disabled')+'>▶ 试演</button></section></div><div class="bookPage36 bookRight36"><section class="bookSection36 bookDesc36"><div class="bookHeading36">武学要诀</div><p class="bookVerse36">'+a.motto+'</p><p class="bookEffect36">'+YFDXSkills.describe(id,r)+'</p><p class="bookCondition36">'+conditions[id]+'</p><p class="bookCondition36">'+(s.cd?'冷却 '+s.cd+' 回合 · ':'')+'武器通用</p></section><section class="bookSection36 bookUpgrade36"><div class="bookHeading36">参悟修炼</div><div class="bookStageTrack36">'+track+'</div>'+upgrade+'</section></div><div class="bookSpine36"></div></div><button class="bookArrow36 next" data-skillturn33="1" aria-label="下一册">›</button><footer class="bookBottom36"><span>'+previewNote+'</span><label>自动施法'+(era()?'':'·炼气')+'<input type="checkbox" id="skillAuto33" '+(kit.auto?'checked ':'')+(era()?'':'disabled')+'></label></footer></div>'
 }
 
 function setKit33(kit){state.gongfa={...kit,archive:state.gongfa.archive};save();render();refreshSheet()}
@@ -3756,6 +3938,10 @@ $('sheetBody').addEventListener('click',ev=>{
  if('openarts33'in btn.dataset){showSheet('arts32');return}
  if(modal!=='arts32')return;
  const d=btn.dataset,kit=skillKit33();
+ if('bookclose36'in d){bookClose36();return}
+ if(bookBusy36)return;
+ if('bookupgrade36'in d){bookApplyUpgrade36(selectedSkill33);return}
+ if(d.skillturn33){bookTurn36(Number(d.skillturn33));return}
  if('skillplay34'in d){playSkillDemo34();return}
  if(d.skillturn34){const names=Object.keys(YFDXSkills.skills);selectedSkill33=names[(names.indexOf(selectedSkill33)+Number(d.skillturn34)+names.length)%names.length];selectedRank33=kit.owned[selectedSkill33]??0;refreshSheet();return}
  if(d.skillselect33&&YFDXSkills.skills[d.skillselect33]){selectedSkill33=d.skillselect33;selectedRank33=kit.owned[selectedSkill33]??0;refreshSheet();return}
@@ -3767,6 +3953,7 @@ $('sheetBody').addEventListener('click',ev=>{
   else if(arr.length<limit)arr.push(id);
   else if(limit===1)kit[type]=[id];
   else {toast('请先卸下一个'+(type==='active'?'主动':'被动')+'功法');return}
+  if(kit[type].includes(id))state.recentSkill36=id;else if(state.recentSkill36===id)state.recentSkill36=recentSkill36(kit);
   play('up');setKit33(kit)
  }
 });
