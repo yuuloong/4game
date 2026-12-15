@@ -1120,6 +1120,18 @@ body{background:#422f26}
  #overlay.skillopen34 .bookStamp37::before{inset:11px 0}
 }
 @media(prefers-reduced-motion:reduce){#overlay.skillopen34 .bookWrap36.is-learning .bookBackdrop37{animation:none}}
+/* P1f narrow-screen refinement: keep the full 44px target inside viewport. */
+@media(max-width:360px){
+ #overlay.skillopen34 .bookArrow36.prev{left:-24px}
+ #overlay.skillopen34 .bookArrow36.next{right:-24px}
+}
+@media(max-width:340px),(max-height:590px){
+ #overlay.skillopen34 .bookUpgrade36{justify-content:flex-start;gap:1px;padding:4px 3px 2px}
+ #overlay.skillopen34 .bookUpgrade36 .bookNext36{line-height:1.15!important}
+ #overlay.skillopen34 .bookMaterial36{gap:0}
+ #overlay.skillopen34 .bookMeter36{height:4px;min-height:4px}
+ #overlay.skillopen34 .bookUpgrade36 .bookStamp37{margin-top:0}
+}
 </style></head><body>
 <main class="garden" id="garden">
   <section class="vista" id="sceneWrap">
@@ -2308,7 +2320,7 @@ function renderLatest(){if(!lastItem){
   }const card=$('latest');
  const key=[lastItem.id,lastItem.locked,delta(lastItem),inBag(lastItem),state.gear[lastItem.s]?.id,'31'].join(':');
  if(card.dataset.prev!==key){const i=lastItem,d=delta(i),bag=inBag(i),worn=state.gear[i.s]?.id===i.id;card.innerHTML='<div class="iconbox q'+i.q+'">'+icon(i)+'</div><button class="latest31" data-latest31 aria-label="查看最近掉落"><span class="hint31">新获</span><span class="iname q'+i.q+'">'+Q[i.q]+' · '+i.name+'</span><span class="delta '+(d<0?'bad':'')+'">'+(worn?'已装备':bag?'战力 '+signed(d):'已分解')+' ›</span></button>';card.dataset.prev=key}card.style.borderColor=COL[lastItem.q]}
-function showSheet(tab){if(judging)return;if(modal==='arts32'&&tab!=='arts32')bookClearMotion36();if(tab==='arts32'&&modal==='arts32')return;const opening=tab==='arts32'&&modal!=='arts32';if(opening){bookOrigin36=bookRect36(bookSource36());bookSelect36(recentSkill36(skillKit33()))}if(tab==='bag'&&modal!=='bag'){bagFilter23='all';bagSelected23=null;}if(tab==='record'){inspectTier=era();tryTime=-Infinity;tryPainted=-Infinity;}sheetNote='';modal=tab;document.querySelector('.sheet').scrollTop=0;$('overlay').hidden=false;refreshSheet();if(opening)bookOpen36()}function closeSheet(){if(modal==='arts32'){bookClose36();return}closeSheetNow36()}function closeSheetNow36(){if(modal==='storm')return;modal='';bookClearMotion36();if(active20&&!award){refresh20();if(!run)field20()}$('overlay').hidden=true;$('overlay').classList.remove('skillopen34');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'))}function refreshSheet(){$('overlay').classList.toggle('bagopen24',modal==='bag');$('overlay').classList.toggle('skillopen34',modal==='arts32');if(!modal||customSheet())return;if(modal==='gear'||modal==='bag')queueMicrotask(paintFit);
+function showSheet(tab){if(judging)return;if(modal==='arts32'&&tab!=='arts32')bookClearMotion36();if(tab==='arts32'&&modal==='arts32')return;const opening=tab==='arts32'&&modal!=='arts32';if(opening){bookOrigin36=bookRect36(bookSource36());bookSelect36(recentSkill36(skillKit33()))}if(tab==='bag'&&modal!=='bag'){bagFilter23='all';bagSelected23=null;}if(tab==='record'){inspectTier=era();tryTime=-Infinity;tryPainted=-Infinity;}sheetNote='';modal=tab;document.querySelector('.sheet').scrollTop=0;$('overlay').hidden=false;refreshSheet();if(opening)bookOpen36()}function closeSheet(){if(modal==='arts32'){bookClose36();return}closeSheetNow36()}function closeSheetNow36(){if(modal==='storm')return;modal='';bookClearMotion36();if(active20&&!award){refresh20();if(!run)field20()}$('overlay').hidden=true;$('overlay').classList.remove('skillopen34');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'))}function refreshSheet(){const dlg=$('overlay').querySelector('.sheet');if(modal!=='arts32'){dlg.removeAttribute('aria-label');dlg.setAttribute('aria-labelledby','sheetTitle')} $('overlay').classList.toggle('bagopen24',modal==='bag');$('overlay').classList.toggle('skillopen34',modal==='arts32');if(!modal||customSheet())return;if(modal==='gear'||modal==='bag')queueMicrotask(paintFit);
   const panel = {arts32:['功法',arts32],tasks:['灵泉任务',taskPanel],market:['青云坊市',marketPanel],tree:['灵树养成',spiritPanel]}[modal];
   if (panel) {
     $('sheetTitle').textContent=panel[0];
@@ -4071,7 +4083,7 @@ function bookDelta38(id,r){
 function bookBind38(){
  const wrap=document.querySelector('.bookWrap36');if(!wrap)return;
  // Keep keyboard focus inside the modal, without adding visible controls.
- const sheet=$('overlay').querySelector('.sheet');sheet.setAttribute('aria-label','功法秘籍');
+ const sheet=$('overlay').querySelector('.sheet');sheet.setAttribute('aria-label','功法秘籍');sheet.removeAttribute('aria-labelledby');
  if(!wrap.hasAttribute('tabindex'))wrap.tabIndex=-1;
  // Clicking the actual demonstration area is equivalent to tapping its stamp.
  const frame=wrap.querySelector('.bookDemoFrame36');
