@@ -1308,7 +1308,7 @@ body #bz{grid-template-rows:5.5fr 22fr 6.5fr 33fr 22fr var(--q1dock-height)}
 #alchemyEntry i{display:block;margin:auto;width:27px;height:24px;background:linear-gradient(#bfa56c 0 15%,#5d7a55 15% 72%,#c1a061 72% 82%,#5f5137 82%);clip-path:polygon(27% 0,73% 0,73% 14%,88% 14%,88% 25%,100% 25%,100% 75%,79% 75%,79% 100%,65% 100%,65% 82%,35% 82%,35% 100%,21% 100%,21% 75%,0 75%,0 25%,12% 25%,12% 14%,27% 14%)}
 @media(max-height:620px){#alchQ{grid-template-rows:40px minmax(0,1fr) auto auto}#alchPanel{padding:4px 7px}#alchRecipeHead{margin:4px 0 2px}#alchActions{padding:4px 7px}#alchActions .main,#alchActions .secondary{min-height:42px}}
 </style><link rel="preload" as="image" href="cabinet-p1h.webp"><link rel="preload" as="image" href="covers-p1h.webp"></head><body>
-<script src="assets/vfx/pixelfx-native-v2.js?v=3f19a54"></script><script src="assets/vfx/pixelfx-alchemy-preview.js?v=1daa9d2"></script><script src="assets/alchemy-q1m2-preview.js?v=f5c4efd"></script><script src="qi-core-q1.js"></script><script src="tower-art-p2.js"></script><section hidden id="tower41" role="dialog" aria-label="万象试炼塔"></section><main class="garden" id="garden">
+<script src="assets/vfx/pixelfx-native-v2.js?v=3f19a54"></script><script src="assets/vfx/pixelfx-alchemy-preview.js?v=1daa9d2"></script><script src="assets/alchemy-q1m2-preview.js?v=0c64212"></script><script src="qi-core-q1.js"></script><script src="tower-art-p2.js"></script><section hidden id="tower41" role="dialog" aria-label="万象试炼塔"></section><main class="garden" id="garden">
   <section class="vista" id="sceneWrap">
     <img hidden alt="" id="sceneArt" src="assets/v022/grove-jade.webp">
     <canvas id="scene" role="button" tabindex="0" aria-label="点击灵树挥斧"></canvas>
@@ -1353,7 +1353,12 @@ body #bz{grid-template-rows:5.5fr 22fr 6.5fr 33fr 22fr var(--q1dock-height)}
   </section>
   <nav id="dockM" class="navB" aria-label="主导航"></nav>
   <div class="footnote" role="status"></div>
-<canvas id="sky" aria-hidden="true"></canvas></main><section id="adventure" hidden>
+<canvas id="sky" aria-hidden="true"></canvas></main><section id="alchQ" role="dialog" aria-label="炼丹室体验" hidden>
+<header><button id="alchExit" aria-label="返回主页">‹</button><strong>炼丹室</strong><small id="alchPills">试炼成丹 0 颗</small></header>
+<div id="alchScene"><canvas id="alchCanvas" width="320" height="244" aria-label="丹炉和灵火"></canvas><div id="alchTrackBox"><small>控火 · 凝丹</small><div id="alchTrackCore"><div id="alchTrack"><div id="alchZone"></div><div id="alchTarget"></div></div><div id="alchProgress"><div id="alchFill"></div></div></div><b id="alchPercent">20%</b></div><div id="alchTip">待开炉</div></div>
+<div id="alchPanel"><div id="alchRecipes"></div><div id="alchRecipeHead"><b id="alchName">回春丹</b><span id="alchMaster"></span></div><p id="alchDesc"></p><div id="alchMat"></div></div>
+<div id="alchActions"><div id="alchIdle">长按使灵火上升 · 松手自然下降</div><button class="main" id="alchStart">开炉炼丹</button><button class="secondary" id="alchAuto" hidden>自动炼制</button><button class="main" id="alchHold" hidden>长按注入灵力</button><div id="alchAutoText" hidden>丹火自动追踪中…</div><button class="secondary" id="alchPause" hidden>暂停</button><div id="alchNote">体验用材料 · 不消耗正式资源 · 熟练3次可试自动</div></div>
+</section><section id="adventure" hidden>
  <div class="top20">
   <div class="row20"><button id="leave20" aria-label="返回灵树">‹</button><b id="area20"></b><button id="map20"></button></div>
   <div class="bars20">
@@ -4773,9 +4778,4 @@ Promise.all(art22.map(wait22)).then(()=>{
  started22=true;resizeStage();startGarden();
  art22.filter(pic=>!imageReady22(pic)).forEach(pic=>recover22(pic));
 });
-</script><section id="alchQ" role="dialog" aria-label="炼丹室体验" hidden>
-<header><button id="alchExit" aria-label="返回主页">‹</button><strong>炼丹室</strong><small id="alchPills">试炼成丹 0 颗</small></header>
-<div id="alchScene"><canvas id="alchCanvas" width="320" height="244" aria-label="丹炉和灵火"></canvas><div id="alchTrackBox"><small>控火 · 凝丹</small><div id="alchTrackCore"><div id="alchTrack"><div id="alchZone"></div><div id="alchTarget"></div></div><div id="alchProgress"><div id="alchFill"></div></div></div><b id="alchPercent">20%</b></div><div id="alchTip">待开炉</div></div>
-<div id="alchPanel"><div id="alchRecipes"></div><div id="alchRecipeHead"><b id="alchName">回春丹</b><span id="alchMaster"></span></div><p id="alchDesc"></p><div id="alchMat"></div></div>
-<div id="alchActions"><div id="alchIdle">长按使灵火上升 · 松手自然下降</div><button class="main" id="alchStart">开炉炼丹</button><button class="secondary" id="alchAuto" hidden>自动炼制</button><button class="main" id="alchHold" hidden>长按注入灵力</button><div id="alchAutoText" hidden>丹火自动追踪中…</div><button class="secondary" id="alchPause" hidden>暂停</button><div id="alchNote">体验用材料 · 不消耗正式资源 · 熟练3次可试自动</div></div>
-</section></body></html>
+</script></body></html>
